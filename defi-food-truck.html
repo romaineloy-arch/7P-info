@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Défi Food Truck · Lance ta petite entreprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7ec;--card:#ffffff;--ink:#2a1d14;--mute:#7a6656;--line:#efdcc6;--orange:#ff6b1a;--orange2:#ffe3cf;--green:#1f6b4a;--green2:#dff3e8;--red:#c93a2b;--red2:#fde4e0;--gold:#e8a317;--bronze:#b86b3a;--silver:#8a97a8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:17px;line-height:1.5}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em;font-weight:800}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 18px 60px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--orange);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:700;box-shadow:0 3px 0 #c44c08}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #c44c08}
+.btn:disabled{background:#d9cbbd;box-shadow:none;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.sm{padding:6px 12px;font-size:.9em}
+.btn.green{background:var(--green);box-shadow:0 3px 0 #0f4430}
+input[type=text],textarea,select{font:inherit;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px 11px}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--orange)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+.topbar .btn.ghost{background:transparent;color:#fff;border-color:#5a4535}
+.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:1.15em}
+.logo span{color:var(--orange)}
+.grow{flex:1}
+.pill{background:#3d2c20;border-radius:99px;padding:4px 12px;font-size:.9em;white-space:nowrap}
+.xp{color:var(--gold);font-weight:700}
+.hero{text-align:center;padding:24px 10px 6px}
+.hero h1{font-size:2.8em}
+.hero h1 span{color:var(--orange)}
+.truck{font-size:4em;line-height:1}
+.tag{display:inline-block;font-size:.78em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.t1{background:#f6e2d3;color:var(--bronze)}.t2{background:#e7ebf0;color:#5d6b7d}.t3{background:#fbefd0;color:#a8740a}
+.palier{border-radius:18px;border:2px solid var(--line);background:#fff;padding:18px;margin:14px 0}
+.palier.locked{opacity:.5}
+.palier h2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.mcard{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px;color:var(--ink)}
+.mcard:hover:not(:disabled){border-color:var(--orange)}
+.mcard:disabled{cursor:not-allowed}
+.mcard b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.08em;margin-bottom:4px}
+.mcard small{color:var(--mute)}
+.mcard .st{float:right;font-size:.85em}
+.gate{margin-top:14px;padding:14px;border:2px dashed var(--gold);border-radius:14px;background:#fff8e3;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.know{background:var(--orange2);border-radius:12px;padding:12px 16px;margin:12px 0}
+.know ul{margin:6px 0 0;padding-left:20px}
+.hint{background:#fff3c9;border-left:5px solid var(--gold);border-radius:8px;padding:10px 14px;margin:8px 0}
+.verify{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.debrief{background:var(--green2);border:2px solid #b5e0c9;border-radius:14px;padding:14px 18px;margin-top:14px}
+.debrief li{margin:5px 0}
+.rule{background:#fff;border-radius:8px;padding:8px 12px;margin:10px 0 0}
+.q{background:var(--bg);border-radius:14px;padding:14px 16px;margin:10px 0}
+.qt{font-weight:700;margin:0 0 8px}
+.opt{display:block;padding:6px 10px;border-radius:8px;cursor:pointer;margin:2px 0}
+.opt:hover{background:#fff}
+.opt.good{background:var(--green2);color:var(--green);font-weight:700}
+.exp{margin-top:8px;color:var(--green)}
+.num{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.num input{width:150px;text-align:right;font-family:"JetBrains Mono",monospace}
+.num .ok{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--green);background:var(--green2);padding:6px 12px;border-radius:8px}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;background:#fff}
+table.t th,table.t td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+table.t th{background:var(--orange2)}
+table.t td.r,table.t th.r{text-align:right;font-family:"JetBrains Mono",monospace}
+.bars{display:grid;gap:6px;margin:8px 0}
+.barrow{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;font-size:.95em}
+.barrow .b{height:22px;background:var(--orange);border-radius:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cls{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-weight:700;font-size:.88em;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:disabled{cursor:default}
+.event{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:20px;box-shadow:6px 6px 0 var(--ink)}
+.event .wk{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--orange);font-weight:800}
+.choice{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.choice:hover{border-color:var(--orange)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.stat{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700}
+.stat big{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.3em}
+.cashchart{display:flex;align-items:flex-end;gap:8px;height:130px;padding:10px;background:#fff;border:2px solid var(--line);border-radius:12px}
+.cashchart div{flex:1;background:var(--green);border-radius:6px 6px 0 0;position:relative;min-height:3px}
+.cashchart div.neg{background:var(--red)}
+.cashchart span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:.72em;white-space:nowrap;font-family:"JetBrains Mono",monospace}
+.sim{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px}
+.sim input[type=range]{width:100%;accent-color:var(--orange)}
+.cert{text-align:center;border:4px solid var(--ink);border-radius:22px;padding:30px;background:#fff;box-shadow:8px 8px 0 var(--orange)}
+.cert .rank{font-size:2em;font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--orange);margin:8px 0;font-weight:800}
+.cert .name{font-size:1.8em;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800}
+.progress{height:12px;background:#f1e3d3;border-radius:99px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,var(--orange),var(--gold))}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;transition:transform .25s;z-index:20;max-width:90vw;text-align:center;font-weight:700}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast.good{background:var(--green)}#toast.bad{background:var(--red)}
+.modal{position:fixed;inset:0;background:rgba(42,29,20,.55);display:grid;place-items:center;z-index:30;padding:20px}
+.modal .card{max-width:640px;max-height:85vh;overflow:auto;margin:0}
+dt{font-weight:700;color:var(--orange);margin-top:10px}dd{margin:2px 0 0}
+.foot{margin-top:30px;color:var(--mute);font-size:.85em;text-align:center}
+.foot button{background:none;border:0;color:var(--mute);text-decoration:underline}
+.crit label{display:block;padding:4px 0}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.barrow{grid-template-columns:110px 1fr 34px}.hero h1{font-size:2.1em}.cls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<div id="modal"></div>
+<script>
+"use strict";
+const DATA = {"m1q":["p09ico1acy","1r9on2vbn54","nm2970xkwx","r5a6nz110z"],"m1qx":["AjshTX/UkOviR2VaP0jwqN2wXmxnWIzt6M6qNxRWxRCn0rWDU3sSZM+b4/YCSjlBF7yngbkCcHd4Jpnqzr08EUtqIJmp+lrs2R54lJWQyfEEeV9NIFo3tP9eVWpjhrrJuSE3JRQri+L9xFs6BV1rtpuO71wqFUkISPk=","emhyHn3V0qqjVzoVM91QXd2wCj1tQ4mk/sSodUkKJpz40/rYCzhCwhzL/P0ZDzob93GggexXYmRkdZXrzro5Q0p6PM25p5Y=","eW5yHW3Wg/T/CXNGc06ltpjyTC4qW5q44M6rI1pCZ8CxgrzSCy8QZJ/frP0YD3JK1Ft/j/gjfm02dojs2PwsBk99L81IP8weJVty14yGh/ZBNwlK4rzBpP5LHHp5l/+X","GzA3TWzAnPr/A3MVNFOisN3jEHorXoqr6sKwdgpTdZnu0fzBADhCM56O/vEYSjgCUqrzy60EZGc2xVqlwx79F/qmYs3j+JgKIQ5yxYKc07VIJglc4qrctOJNB3otj//MpDN0I1guh+370lVpPUYtr4aO9FwtAQG+j/eF9+HFbnGJ5u6D0j89WHI="],"m1s":["l2zmlbd62g","16y9wc08mx6","rq7g82oyqo","15swbnrprul","1v0i99cvgfq","13uy1mu3as","hf8rqowj6e","23ro7sz67y0"],"m1sd":"ciscMRGtlblOweCnDhGt0dvQPw1sOqqchumYNxBvQ5/K9e6LIRNhVLXqp9VraU4vSbaU39QhAnl7WQdJurooHjFYUbmJ6nvFTjnwc86FaizHK3hLHlj+3ss7DgEQ4dDzw2twBHs0LHwLF2hPcDRjkJvm3nsDfxC3o6/rziscOBC0yNSaliMIdUG41Lje7TpLZF2wODPAITkcakbq0KWXMAcALEOk33481pG0l+7xjbHqNxVgAp6J4KnAORdr+Wim78KLLhghSKWTxdsySUZ2EebcpP0jG3ZUV+3M9M9SCn4RubHL6c02OHD6Z5/r+og8H10J8cG+wD5wUnBh4B8FH6XN4ygOiMLT2C5Id9CqSaHi0ZjSdFi1mpXDmCILOUewm+bg4TQMa062Pj2MZQBKKxvlhvrTMARZYVqmw7Z6+FxtcV2/iO/PIgw+TY6Ljq/aNEV/V6+q+NLLIR0qDObP2MNvdwd/HzB7CgloS3c3Bf3G68UCBX30fqHN4dR6NGFIpZyG6sYxRANA59OpjsY4HHF8tIrz2Di0xy4UnpvzyzoZNWlG8rrw1ipdZFbyvZXB0WwedUL43qi56jFZOVWtwXQsFI/Oigf7gKPkNR9icMlBfEMSOR1mc1+ghvCCdhoiDsTwiezIPgt7Tb+9rqXGI1pjXa2GyM1zLABoUbeU9PE4WEU3Ga2JupoaASnFtkZFppombkVUup6d44QtFVBNt5Spv8l0QiIspJbh0CtpQHhLzpb+znEA1K4OswsnnSwQZEEMpJfZnCAVdE29hpm5qmZOd1L4zfzdiITjj8pha7+KNGoDfkQESezYdBRvAlKqkvGNPRV9TMD9i72DZFl1WaC/k+qNaQlpHriZzNvfbwx1S7+N8OgpHR0kFv/N9slKVj5+R+jd8IQlOmlEpvTW/dMqARIYJWgwMo14AiTRRNvj0MQuBGtKzNilnDFQSU5DrK3lzH0UeBdor5XK0jgMbE+m7NWy5r7jgFSmh1Ejwg0fdEn7gvSQIDkoOFe3lu7aIlhUb0a1iPXWKBp5XsF9mKHANFtXV6a9kezQY0M5VD5uJ/XXOaK1Vbeb+epgcUB/BA==","m2n":["cx8jlcwhz9","2g7rkhd84e5","1zijxup8qqp"],"m2nx":["AjtyDXbK4ou5GlYYPGDGvcf3Fy0uLtqy+5qqT2UbVN3o25H8BylZYO6ly7oOSmxfbYnEgKgFeVBHIMDp++YDaQJyZpKxyotZYFBvxvz9gq87ZwJ1x6bd//cKVFt9yaad/gwMLCImzLqD8lBnGw9ciLmH5BU7VXuMtPiI6kcuWaQ/PsiP9hpz","fHJqXjdFBlL9+fsYPmDAqd/8A348LcKi48siuK1eaKCesY3iTCZNYIqzirUASmoQLMGN1epAbRUFPdOk+f0TbFk6OpL9ic0YJQsp2fPjy6krOlA7lLeXpqxYG01vnO2cv1xDbXFvk+fNrxwqEB1DkaqB7157RHPEuaiatR5zHS/H9xYgMg19BC6E8zcD5RdtXjGY95f2Kp/5BtoM4Im4XUA=","eXJiXjdGBlL5+/sYPWDFvMLhGyJgJNm+59rg2IfQAKCesfLyAXpZbOaF36RPT2lWMdKNyKgUfV5eZoNkGD5Gfk5wHOTMxMsJMhkpxPPmirgtjYt+JDTUoiuo5euVyKSO/A=="],"m2q":["25v0ry31qk3"],"m2qx":["GzByHnrPibvjCHtRcVmjsJiwEml4DYyk4turM1pCac+m0u/SCz8TZJ2E7bgBQyQGVrC2gb4DM3J6c4mmwbk7oJBuL4HstHvMYBR/xobbh6ILdk8OIFgC8v5PBmtow/3YuzN0LFFkgPXrxh49U0su+orL8R47Gkiuj6OWpQlaINdIsPbMWd/jFHHbrqqTslbopu7tgdD5UDh5OFqdtY66VAYpTnDBqJHbMpWDdpRMeQrsEWlPPOSNycjm"],"m3n":["1i3kwi576dy","gyluoje47p"],"m3nx":["f2ZyXyeWoc76DjdfYX7w75jwQS5LY5S7rcz3FFoZJorrwN35DjtDYt+kvq1MGmVYZ0UaUOUHcU44","fGtyWCeXogZSqDdScX7g9Jgj6Y9YYZSgvcTnGVoOZIX6x87/HjZDvD82sLcOE3Wq5Ib9kalaZh5iY4ipn5NbPBAzIcP8g5gNKRRsleblhboFaRF8o6revOFfJhAjzOiJu1wxLBR/3UJbvxBkAx8+3puO80oiVybBiumVtUhtIHGGsaWCpgJ0EjLO8oCE"],"m3s":["sqz1ato9ar","16exkogqqgh","l66z2psuew","2bpa7879wj0","192pzdfdbjf","1frfcp44lte","1zmivaq33md","1cds96a7jd6"],"m3sd":"cisFJAOsnLhbw/+wFwS/0MXFOxNjeLmDiLCeIEk4GtSa6v7YnMlxT6O45dFraBhjUaWI3N4nAGU3DLKN9/80HXBdVqTf880eW2BEoceL/NwqK2oG75fkzJVsLERSu83q1nQvD3xuttqrzC0HdChEkcPxx3oaZEy6v7XkwXlEIlKqysjMxm6FmbhQwa7IvAsXa0G6xqDSdnxRPFSvh/TMPQtTbFSrzLXHOA95ara2nuufZBt/T5ia8+nfNA9yVrT099GZOg3Dn7LKlsWBzgTeh6OM6/46TiViTuyd58lSDW9KsarK8mPyIX4MtJyn5dInDQ5WCVaw0SN7AnkosY3j2jBUC2NXhMuqhDAILBsHpai9iDlabFykhYWbgyACdEj83WQLJ+9QKUT1rO7HOBMYcVrkingvyQ1Pfxy4j+fXPwpvcF36wLyaJFU8YJ2E2P7GMhZuX7H688/DKQIiU7eJwtYqLUrciqGU47YyDXJ+WLyH4ddQHGhEp66Jsc81O24C44WM5dZgCVnZTHj7y4g8HGxnr4+hkAaU+5VZm5OowT9DdnhZt+rhw2sPZEeupNDAxnQbf0GkhPT/6igG1JHt1u7dxxMGf1vmmOnIJAsseVv6yrWVP04=","m4n":["8iu6e5qlzc","2fkf7qgowxv","1is0a0sxbg8","1q0187bxzqa","h6ilwz42sf"],"m4nx":["fW5iSDyGsN3vGiJUYwzX9cq8Ci5cf5O8vdqcQ3xLJY2nx83xFzoBBcPnxrgBDOzo6YCwnpxaPhVBasjuiq0L","eXJiWDdFD2z/CEAAPGrIqd2+AyguKN60MWlvBiwcHtSsk5GgTGoGJeal36JPTGcXNteBkPNALAFJIsDq/udI","fH5nWieERlf9EDtGGiLLrIeiBypJeJPnhMfqU2NTP4a1nI6+cidRLZC20ZVHUWUcHoKn2LEEJRVNI9Xl6r5GaF5wOcn7nLAAAlMq3C0MdKlXexoytvSOleNawswyjLubxh8DfVJk0vKctBdgbwJkzauQtk5tDXOE+vSK4J2e0XjR6a+OccMwp6re+Je0/g==","eG5iSNQSoNLzGiovIXGR5dbhSHAYJrv8oI/rB2gRMMqppsGvA3gjoT0dkqc+QiSvssDwlbRCdisbN5fswq1edAY9Wo6xkb1Ha1o62/+RxvJEfAo6zOSWvsJGPgVsne+KqkJcVwQ=","emtyq4CCsNL7BylNYQXHopP9S25bkySuucaOWHxHJY+0x9H8F+Thl9GjlqpYTnsJIJx9dDBafFQGfJamBVyJOBFMI5Ll2bVGeg93zPj29fdYOwFk2qrE8OEcNz/vYTOGtVYNaKrxzUMv8ANzSlZlyL3M"],"prof":{"2":"1zm62eiezq3","3":"2dyk9ytfl6n","6":"jwjnvnu0d"}};
+function cyrb53(str,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);}
+const H=s=>cyrb53('TRUCK|'+s,11);
+function dec(b64,key){try{const bin=atob(b64);const kb=new TextEncoder().encode('K|'+key);const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++){out[i]=bin.charCodeAt(i)^kb[i%kb.length]^((i*29+5)&255);}return new TextDecoder().decode(out);}catch(e){return '';}}
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg,kind){const t=$('#toast');t.className='';t.textContent=msg;void t.offsetWidth;t.className='show '+(kind||'');clearTimeout(toast._t);toast._t=setTimeout(()=>t.className='',2600);}
+const eur=(n,d)=>n.toLocaleString('fr-BE',{minimumFractionDigits:d??0,maximumFractionDigits:d??0})+' €';
+
+/* ---------- état ---------- */
+const KEY='defi-food-truck-v1';
+function fresh(){return {name:'',truck:'',xp:0,done:{},parts:{},hints:{},gates:{},cls:{},sim:null,simBest:0,m6c:{},view:'home'};}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh();}catch(e){S=fresh();}
+S=Object.assign(fresh(),S);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function addXP(n){S.xp=Math.max(0,S.xp+n);save();}
+function go(v){S.view=v;save();render();window.scrollTo(0,0);}
+function complete(id,pts){if(!S.done[id]){S.done[id]=true;addXP(pts);toast('🎉 Mission réussie ! +'+pts+' XP','good');}save();}
+const MAXXP=180;
+function rank(x){if(x>=160)return '👑 Pro de la street food';if(x>=120)return '🚀 Entrepreneur·e confirmé·e';if(x>=60)return '🌮 Jeune patron·ne';return '🥄 Apprenti·e entrepreneur·e';}
+const TN=()=>esc(S.truck||'ton food truck');
+
+/* ---------- contenu ---------- */
+const MISSIONS={
+ m1:{n:1,p:1,t:'L’étude de marché',d:'Lis les résultats du sondage et fais l’analyse SWOT de ton projet.',pts:30},
+ m2:{n:2,p:1,t:'Le prix juste',d:'Calcule le coût d’un wrap et fixe ton prix de vente.',pts:30},
+ m3:{n:3,p:2,t:'Le budget de démarrage',d:'Combien faut-il pour se lancer, et combien emprunter ?',pts:25},
+ m4:{n:4,p:2,t:'Le seuil de rentabilité',d:'Combien de wraps vendre pour ne pas perdre d’argent ?',pts:25},
+ m5:{n:5,p:3,t:'La saison du food truck',d:'6 semaines, 6 imprévus : prends les bonnes décisions de patron·ne.',pts:30},
+ m6:{n:6,p:3,t:'Le menu qui donne faim',d:'Crée dans Canva le menu et le logo de ton food truck.',pts:40}
+};
+const HINTS={
+ m1:['Pour le sondage : compare les barres. Le bon concept, c’est celui que beaucoup de gens veulent ET que personne ne vend encore autour.','Pour la SWOT : Forces et Faiblesses parlent de TOI et de ton projet (l’intérieur). Opportunités et Menaces viennent de l’EXTÉRIEUR (le marché, la commune, les concurrents, les prix).'],
+ m2:['Coût d’un ingrédient = quantité × prix. Attention aux unités : 120 g = 0,120 kg. Donc 0,120 × 12 = 1,44 €. Astuce : recopie le tableau dans Excel et utilise des formules (=B2*C2 puis =SOMME).','Prix HTVA = coût matière × coefficient. Prix TVAC = prix HTVA × 1,06 (car la TVA est de 6 %).'],
+ m3:['Total des besoins = addition de tout ce qu’il faut payer AVANT d’ouvrir. Montant à emprunter = total des besoins − l’argent que tu as déjà (apport + prêt familial).','Charge fixe = tu la paies même si tu ne vends rien (comme un loyer). Charge variable = elle augmente quand tu vends plus (comme les ingrédients).'],
+ m4:['Marge par wrap = prix de vente HTVA − coût matière (calculés à la mission 2). Seuil de rentabilité = charges fixes ÷ marge par wrap.','Bénéfice = (nombre de wraps vendus × marge par wrap) − charges fixes. N’oublie pas : 45 wraps PAR JOUR × 20 jours.'],
+ m5:['Un bon patron pense à long terme : la réputation de ton food truck rapporte de l’argent chaque semaine. Et on ne travaille jamais sans papier signé !'],
+ m6:['Va sur Canva et cherche le modèle « Menu » ou « Menu restaurant ». Remplace tout par TES infos : nom du food truck, tes wraps, tes prix.']
+};
+const LEX=[
+ ['TPE','Très petite entreprise : moins de 10 travailleurs. Un food truck en est une !'],
+ ['Étude de marché','Enquête pour savoir si ton idée peut marcher : qui sont les clients, ce qu’ils veulent, ce qu’ils veulent payer, qui sont les concurrents.'],
+ ['SWOT','Analyse en 4 cases : Forces et Faiblesses (ton projet), Opportunités et Menaces (l’environnement).'],
+ ['Coût matière','Ce que coûtent les ingrédients et l’emballage pour fabriquer UN produit.'],
+ ['Coefficient multiplicateur','Nombre par lequel on multiplie le coût matière pour obtenir le prix de vente HTVA.'],
+ ['HTVA / TVAC','Hors TVA / TVA comprise. La TVA est payée par le client mais tu la reverses à l’État : ce n’est pas ton argent.'],
+ ['Apport personnel','L’argent que l’entrepreneur met lui-même dans son projet.'],
+ ['Charges fixes','Dépenses qui ne changent pas selon les ventes (emplacement, assurance, remboursement du prêt…).'],
+ ['Charges variables','Dépenses qui augmentent avec les ventes (ingrédients, emballages…).'],
+ ['Marge','Ce qui reste sur chaque vente une fois le coût matière payé.'],
+ ['Seuil de rentabilité','Le nombre de ventes à atteindre pour couvrir toutes les charges. En dessous : perte. Au-dessus : bénéfice.'],
+ ['Trésorerie','L’argent réellement disponible sur le compte de l’entreprise.'],
+ ['Acompte','Partie du prix payée à l’avance par le client lors de la commande.']
+];
+
+const SURVEY=[['🍔 Burgers',18],['🌯 Wraps et bowls',46],['🍕 Pizza',22],['🍟 Frites',24],['🍜 Asiatique',10]];
+const BUDGET=[['Moins de 6 €',20],['De 6 à 8 €',70],['De 8 à 10 €',25],['Plus de 10 €',5]];
+const Q_M1=[
+ {q:'Quel concept a le plus de chances de marcher au Parc des Artisans ?',o:['Un food truck de burgers','Un food truck de wraps et bowls','Un food truck de pizzas']},
+ {q:'Quelle part des personnes interrogées veut des wraps et bowls ?',o:['Environ 4 personnes sur 10','Environ 1 personne sur 10','Environ 8 personnes sur 10']},
+ {q:'Quel prix la majorité des clients est-elle prête à payer pour un repas ?',o:['Moins de 6 €','Plus de 10 €','De 6 à 8 €']},
+ {q:'Les frites sont assez demandées (24 personnes). Pourquoi est-ce quand même une mauvaise idée ?',o:['Parce que personne n’aime les frites','Parce qu’il y a déjà 2 friteries tout près : la concurrence est forte','Parce que les frites coûtent trop cher à fabriquer']}
+];
+const SWOT_OPTS={S:'💪 Force',W:'⚠️ Faiblesse',O:'🌟 Opportunité',T:'⛈️ Menace'};
+const SWOT=['Il n’y a aucun food truck de wraps dans la zone.','Tu as fait un stage de 3 mois en cuisine.','Le prix des matières premières augmente chaque année.','Tu n’as jamais tenu une comptabilité.','La commune organise 12 marchés et festivals cet été.','Tu as peu d’économies pour démarrer.','Ton camion peut se déplacer selon les événements.','Une chaîne de fast-food va ouvrir dans le parc l’année prochaine.'];
+const RECIPE=[['Tortilla de blé','1 pièce','0,35 € la pièce'],['Poulet mariné','120 g','12,00 € le kg'],['Salade','30 g','4,00 € le kg'],['Tomates','40 g','3,50 € le kg'],['Fromage râpé','25 g','14,00 € le kg'],['Sauce maison','20 g','6,00 € le kg'],['Emballage + serviette','1 pièce','0,28 € la pièce']];
+const N_M2=[
+ {q:'Quel est le <b>coût matière</b> d’un wrap au poulet (ingrédients + emballage) ?',u:'€'},
+ {q:'Ton prix de vente <b>HTVA</b> = coût matière × <b>2,5</b> (le coefficient). Combien ?',u:'€'},
+ {q:'Ton prix de vente <b>TVAC</b>, avec une TVA de <b>6 %</b> (repas à emporter) ? Arrondis au centime.',u:'€'}
+];
+const Q_M2=[{q:'Quel prix vas-tu afficher sur ton menu ?',o:['7,42 € : le prix exact calculé','7,50 € : un prix rond, juste au-dessus','9,90 € : pour gagner plus']}];
+const NEEDS=[['Camion aménagé (d’occasion)',18000],['Matériel de cuisine (plancha, frigo, hotte)',4500],['Premier stock d’ingrédients et d’emballages',1200],['Enseigne, déco et stickers du camion',800],['Frais d’inscription, assurance, hygiène (AFSCA)',1200]];
+const N_M3=[
+ {q:'Quel est le <b>total des besoins</b> pour démarrer ?',u:'€'},
+ {q:'Tu as <b>8 000 €</b> d’économies (apport personnel) et tes parents te prêtent <b>3 000 €</b>. Combien dois-tu <b>emprunter à la banque</b> ?',u:'€'}
+];
+const FV_OPTS={F:'📌 Fixe',V:'📈 Variable'};
+const FV=['Les ingrédients (poulet, légumes, tortillas…)','L’emplacement au Parc des Artisans (300 € par mois)','L’assurance du camion','Les emballages et les serviettes','Le remboursement mensuel du prêt bancaire','La commission sur les paiements par carte','L’abonnement téléphone et internet','Le gaz pour la cuisson'];
+const FIXED=[['Emplacement au Parc des Artisans',300],['Assurance du camion et de l’activité',180],['Remboursement du prêt bancaire',290],['Téléphone et internet',50],['Comptable',200],['Ta propre rémunération',1500]];
+const N_M4=[
+ {q:'Quel est le total de tes <b>charges fixes par mois</b> ?',u:'€'},
+ {q:'Tu vends un wrap <b>7,00 € HTVA</b> et il te coûte <b>2,80 €</b> en matière. Quelle est ta <b>marge par wrap</b> ?',u:'€'},
+ {q:'<b>Seuil de rentabilité</b> : combien de wraps dois-tu vendre <b>par mois</b> pour couvrir tes charges fixes ?',u:'wraps'},
+ {q:'Tu travailles <b>20 jours</b> par mois. Combien de wraps dois-tu vendre <b>par jour</b> au minimum ?',u:'wraps'},
+ {q:'Si tu vends <b>45 wraps par jour</b> (20 jours), quel est ton <b>bénéfice</b> du mois ?',u:'€'}
+];
+const EVENTS=[
+ {t:'L’influenceur gourmand',d:'Un influenceur de la région (35 000 abonnés) veut venir goûter tes wraps gratuitement et poster une vidéo.',c:[
+  ['Tu acceptes et tu lui offres son repas.',-30,10,'Sa vidéo fait le tour de la région : de nouveaux clients arrivent. Un petit cadeau peut être une excellente publicité.'],
+  ['Tu refuses : rien n’est gratuit chez toi.',0,0,'Pas de perte… mais pas de pub non plus. Une occasion manquée.'],
+  ['Tu lui demandes 200 € pour avoir le droit de venir.',0,-10,'Il raconte l’histoire dans une vidéo moqueuse. Ta réputation en prend un coup.']]},
+ {t:'Le poulet augmente',d:'Ton fournisseur de poulet augmente ses prix de 15 %. Ta marge diminue.',c:[
+  ['Tu passes ton wrap à 8,90 € d’un coup.',60,-8,'Tu gagnes un peu plus par wrap, mais tu dépasses le budget de tes clients (6 à 8 €) : certains partent.'],
+  ['Tu gardes ton prix et tu compares 3 autres fournisseurs locaux.',-20,3,'Ça t’a pris du temps, mais tu trouves un boucher local aussi bon et moins cher. Tes clients aiment le « local ».'],
+  ['Tu mets moins de poulet dans les wraps, sans rien dire.',80,-15,'Les clients s’en rendent compte très vite… et le disent en ligne. La qualité, c’est sacré.']]},
+ {t:'La grosse commande',d:'Une entreprise du parc te commande un repas pour 80 personnes vendredi (800 €). Tu dois acheter le stock à l’avance.',c:[
+  ['Tu acceptes, avec un devis signé et un acompte de 30 %.',350,5,'Le client paie comme prévu. Le devis signé et l’acompte te protègent : c’est le bon réflexe pro.'],
+  ['Tu acceptes tout de suite, sans papier : on se fait confiance.',-250,0,'Le client annule la veille. Tu as acheté le stock pour rien et tu n’as aucune preuve de la commande…'],
+  ['Tu refuses, c’est trop de travail.',0,0,'Pas de risque, mais tu passes à côté d’un beau chiffre d’affaires.']]},
+ {t:'La panne',d:'Ton groupe électrogène tombe en panne lundi matin. Sans électricité, pas de frigo ni de plancha.',c:[
+  ['Tu appelles un réparateur tout de suite (400 €).',-400,0,'Ça coûte cher, mais tu ne perds presque aucune journée de vente. Garder une réserve d’argent pour les imprévus, c’est vital.'],
+  ['Tu fermes 4 jours le temps de trouver moins cher.',-450,-5,'Quatre jours sans ventes coûtent plus cher que la réparation ! Et tes habitués vont voir ailleurs.'],
+  ['Tu le répares toi-même avec un tuto vidéo.',-600,-5,'Tu as abîmé le moteur : il faut en racheter un. Et tu as fermé 2 jours. Certaines choses demandent un pro.']]},
+ {t:'L’avis négatif',d:'Un client laisse un avis 1 étoile : « Attente trop longue, wrap froid. » Tout le monde peut le lire.',c:[
+  ['Tu réponds poliment, tu t’excuses et tu lui offres un wrap.',-8,6,'Le client revient et modifie son avis. Les autres lecteurs voient que tu prends soin de tes clients.'],
+  ['Tu réponds sèchement que c’est faux et qu’il ne connaît rien.',0,-15,'Ta réponse énervée fait plus de dégâts que l’avis lui-même.'],
+  ['Tu ignores l’avis.',0,-3,'L’avis reste là, sans réponse. Les futurs clients le lisent…']]},
+ {t:'La TVA à déclarer',d:'Ton comptable te rappelle : la déclaration TVA doit être rentrée cette semaine et la TVA payée.',c:[
+  ['Tu la rentres à temps : l’argent de la TVA était mis de côté.',0,0,'Parfait ! La TVA payée par tes clients n’a jamais été ton argent : tu l’avais bien gardée de côté.'],
+  ['Tu oublies, tu as trop de travail.',-250,0,'Amende pour retard ! L’administration ne plaisante pas avec les délais.'],
+  ['Tu as dépensé l’argent de la TVA dans une nouvelle friteuse…',-450,0,'Tu dois payer quand même, plus une amende, et ta trésorerie plonge. La TVA n’est pas à toi !']]}
+];
+const CRIT=['Le nom de ton food truck et un logo (créé dans Canva)','Au moins 4 produits : 3 wraps différents et 1 boisson ou dessert','Les prix TVAC, dont le wrap au poulet à 7,50 €','Une courte description appétissante pour chaque wrap','Les jours et le lieu : « Parc des Artisans, du lundi au vendredi, 11h30-14h »','Des couleurs et des polices qui vont bien ensemble (2 polices maximum)','Zéro faute d’orthographe (fais relire par un·e voisin·e !)'];
+
+/* ---------- rendu général ---------- */
+function topbar(){if(!S.name)return '';return `<div class="topbar"><a href="index.html" class="btn ghost sm" style="text-decoration:none">🏠 Accueil</a><div class="logo">🚚 Le Défi <span>Food Truck</span></div><div class="grow"></div><span class="pill">👤 ${esc(S.name)}</span><span class="pill">🌯 ${TN()}</span><span class="pill">${rank(S.xp)}</span><span class="pill xp">⭐ ${S.xp} XP</span><button class="btn ghost sm" onclick="lexique()">📖 Lexique</button>${S.view!=='hub'?`<button class="btn ghost sm" onclick="go('hub')">🗺️ Missions</button>`:''}</div>`;}
+function render(){if(!S.name)S.view='home';const v={home:vHome,hub:vHub,m1:vM1,m2:vM2,m3:vM3,m4:vM4,m5:vM5,m6:vM6,cert:vCert}[S.view]||vHub;
+ $('#app').innerHTML=topbar()+`<div class="wrap">${v()}<div class="foot">Le Défi Food Truck · jeu d’entrepreneuriat · Les entreprises, lieux et chiffres sont fictifs.${S.name?` · <button onclick="resetAsk()">Changer de joueur</button>`:''}</div></div>`;
+ if(S.view==='m4')simLive();}
+function hintBox(id){const used=S.hints[id]||0,list=HINTS[id]||[];let h=list.slice(0,used).map((t,i)=>`<div class="hint">💡 <b>Coup de pouce ${i+1}</b> : ${t}</div>`).join('');if(used<list.length&&!S.done[id])h+=`<button class="btn ghost sm" onclick="useHint('${id}')">💡 Coup de pouce ${used+1}/${list.length} (−1 XP)</button>`;return h;}
+function useHint(id){S.hints[id]=(S.hints[id]||0)+1;addXP(-1);render();}
+function head(id){const m=MISSIONS[id];const t=['','t1','t2','t3'][m.p],l=['','Palier 1 · Essentiel','Palier 2 · Confirmé','Palier 3 · Défi'][m.p];return `<div style="margin-top:14px"><span class="tag ${t}">${l}</span></div><h1 style="margin-top:8px">Mission ${m.n} · ${m.t}</h1>`;}
+function back(id){return S.done[id]?`<div class="verify"><button class="btn" onclick="go('hub')">Retour aux missions →</button></div>`:'';}
+function lexique(){$('#modal').innerHTML=`<div class="modal" onclick="if(event.target===this)$('#modal').innerHTML=''"><div class="card"><h2>📖 Lexique du jeune patron</h2><dl>${LEX.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><div style="margin-top:16px"><button class="btn" onclick="$('#modal').innerHTML=''">Fermer</button></div></div></div>`;}
+function resetAsk(){$('#modal').innerHTML=`<div class="modal"><div class="card"><h2>Changer de joueur ?</h2><p>Toute la progression de <b>${esc(S.name)}</b> sur cet ordinateur sera effacée.</p><div class="verify"><button class="btn" style="background:var(--red);box-shadow:none" onclick="S=fresh();save();$('#modal').innerHTML='';render()">Oui, effacer</button><button class="btn ghost" onclick="$('#modal').innerHTML=''">Annuler</button></div></div></div>`;}
+
+/* ---------- composants ---------- */
+function qcm(p,qs){return qs.map((q,i)=>{const d=S.parts[p+i];return `<div class="q"><p class="qt">${qs.length>1?(i+1)+'. ':''}${q.q}</p>${q.o.map((o,j)=>{const L='ABC'[j];return `<label class="opt ${d===L?'good':''}"><input type="radio" name="${p}${i}" value="${L}" ${d?'disabled':''} ${d===L?'checked':''}> ${o}</label>`;}).join('')}${d?`<div class="exp">✅ ${dec(DATA[p+'x'][i],p+i+d)}</div>`:`<button class="btn sm" style="margin-top:6px" onclick="qcheck('${p}',${i})">Vérifier</button>`}</div>`;}).join('');}
+function qcheck(p,i){const r=document.querySelector(`input[name="${p}${i}"]:checked`);if(!r){toast('Choisis une réponse.');return;}
+ if(H(p+'|'+i+'|'+r.value)===DATA[p][i]){S.parts[p+i]=r.value;save();toast('Bonne réponse !','good');maybe();render();}else{addXP(-1);render();toast('Pas tout à fait… relis bien les données (−1 XP)','bad');}}
+function normNum(v){v=String(v).replace(/[\s€]/g,'').replace(/wraps?/i,'');if((v.match(/[.,]/g)||[]).length>1||/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');v=v.replace(',','.');const n=parseFloat(v);return isNaN(n)?null:n.toFixed(2);}
+function numq(p,qs){return qs.map((q,i)=>{const d=S.parts[p+i];const shown=d?(q.u==='€'?eur(+d,2):(+d).toLocaleString('fr-BE')+' '+q.u):'';return `<div class="q"><p class="qt">${i+1}. ${q.q}</p><div class="num">${d?`<span class="ok">✅ ${shown}</span>`:`<input type="text" id="${p}${i}" inputmode="decimal" placeholder="0" onkeydown="if(event.key==='Enter')ncheck('${p}',${i})"><span>${q.u}</span><button class="btn sm" onclick="ncheck('${p}',${i})">Vérifier</button>`}</div>${d?`<div class="exp">${dec(DATA[p+'x'][i],p+i+d)}</div>`:''}</div>`;}).join('');}
+function ncheck(p,i){const n=normNum($('#'+p+i).value);if(n===null){toast('Écris un nombre.');return;}
+ if(H(p+'|'+i+'|'+n)===DATA[p][i]){S.parts[p+i]=n;save();toast('Exact !','good');maybe();render();}else{addXP(-1);toast('Ce n’est pas le bon résultat… vérifie ton calcul (−1 XP)','bad');}}
+function classify(id,items,opts){const m=S.cls[id]||(S.cls[id]={});const ok=S.parts[id];
+ let h=items.map((t,i)=>`<div class="cls"><span>${t}</span><div class="chips">${Object.entries(opts).map(([k,l])=>`<button class="chip ${m[i]===k?'on':''}" ${ok?'disabled':''} onclick="S.cls['${id}'][${i}]='${k}';save();render()">${l}</button>`).join('')}</div></div>`).join('');
+ if(ok)h+=`<div class="debrief">${dec(DATA[id+'d'],items.map((x,i)=>m[i]).join(''))}</div>`;
+ else{const n=Object.keys(m).length;h+=`<div class="verify"><button class="btn" ${n<items.length?'disabled':''} onclick="ccheck('${id}',${items.length})">🔍 Vérifier</button><span style="color:var(--mute)">${n}/${items.length} classés</span></div>`;}
+ return h;}
+function ccheck(id,len){const m=S.cls[id];let err=0;for(let i=0;i<len;i++)if(H(id+'|'+i+'|'+m[i])!==DATA[id][i])err++;
+ if(err){addXP(-1);render();toast('Il reste '+err+' erreur'+(err>1?'s':'')+'… (−1 XP)','bad');}else{S.parts[id]=true;save();toast('Classement parfait !','good');maybe();render();}}
+function all(p,n){for(let i=0;i<n;i++)if(!S.parts[p+i])return false;return true;}
+function maybe(){
+ if(all('m1q',4)&&S.parts.m1s)complete('m1',30);
+ if(all('m2n',3)&&all('m2q',1))complete('m2',30);
+ if(all('m3n',2)&&S.parts.m3s)complete('m3',25);
+ if(all('m4n',5))complete('m4',25);
+}
+
+/* ---------- accueil ---------- */
+function vHome(){return `<div style="text-align:left"><a href="index.html" class="btn ghost sm" style="text-decoration:none;display:inline-block">← Retour à l’accueil</a></div><div class="hero"><div class="truck">🚚🌯</div><h1>Le Défi <span>Food Truck</span></h1><p style="color:var(--mute)">Lance ta petite entreprise · environ 2 heures</p></div>
+ <div class="card" style="max-width:740px;margin:16px auto"><h2>Ton projet</h2>
+ <p>Tu as 20 ans, ton diplôme de gestionnaire de très petites entreprises en poche… et une idée en tête : <b>lancer ton propre food truck</b> !</p>
+ <p>On t’a proposé un emplacement au <b>Parc des Artisans</b>, une zone d’activités où travaillent 1 500 personnes qui cherchent chaque midi où manger. Mais avant de te lancer, il faut vérifier que ton projet tient la route : étude de marché, prix, budget, rentabilité… et survivre à ta première saison.</p>
+ <div class="know"><b>Comment ça marche ?</b><ul>
+ <li>3 paliers : 🥉 <b>Essentiel</b> (pour tout le monde), 🥈 <b>Confirmé</b>, 🥇 <b>Défi</b>. Avance à ton rythme.</li>
+ <li>Chaque mission réussie rapporte des <b>XP</b>. Une mauvaise réponse coûte 1 XP.</li>
+ <li>Bloqué·e ? Prends un <b>coup de pouce</b> (−1 XP). Excel et la calculatrice sont tes amis !</li>
+ <li>À la fin de chaque palier, appelle ton professeur : il te donnera le <b>code</b> pour continuer.</li></ul></div>
+ <form onsubmit="event.preventDefault();start()" style="display:grid;gap:10px;margin-top:14px">
+ <label><b>Ton prénom</b> (et la première lettre de ton nom)<br><input type="text" id="nm" maxlength="40" required style="width:100%"></label>
+ <label><b>Le nom de ton food truck</b> (tu pourras l’utiliser à la fin pour ton menu)<br><input type="text" id="tk" maxlength="40" required placeholder="Ex. : Wrap & Roll, Le Rouleau Gourmand…" style="width:100%"></label>
+ <div><button class="btn">Lancer mon entreprise →</button></div></form></div>`;}
+function start(){const a=$('#nm').value.trim(),b=$('#tk').value.trim();if(!a||!b)return;S.name=a;S.truck=b;go('hub');}
+
+/* ---------- carte ---------- */
+function vHub(){
+ const pal=[1,2,3].map(p=>{const open=p===1||S.gates[p];const ms=Object.entries(MISSIONS).filter(([,m])=>m.p===p);
+  const t=['','t1','t2','t3'][p],nm=['','🥉 Palier 1 · Essentiel','🥈 Palier 2 · Confirmé','🥇 Palier 3 · Défi'][p],sub=['','Pour tout le monde · ~50 min','~40 min','Pour les plus rapides'][p];
+  let h=`<div class="palier ${open?'':'locked'}"><h2>${nm} <span class="tag ${t}">${sub}</span></h2><div class="missions">`+ms.map(([id,m])=>`<button class="mcard" ${open?`onclick="go('${id}')"`:'disabled'}><span class="st">${S.done[id]?'✅ Réussie':open?'▶ À faire':'🔒'}</span><b>Mission ${m.n} · ${m.t}</b><small>${m.d}</small><br><small class="xp">+${m.pts} XP</small></button>`).join('')+'</div>';
+  if(p<3){const nx=p+1,ok=ms.every(([id])=>S.done[id]);
+   if(S.gates[nx])h+=`<div class="gate">✅ Palier ${p} validé par le professeur.</div>`;
+   else if(ok)h+=`<div class="gate">🙋 <b>Bravo, palier ${p} terminé !</b> Appelle ton professeur pour qu’il entre le code.<input type="text" id="g${nx}" placeholder="Code du professeur" autocomplete="off"><button class="btn green" onclick="gate(${nx})">Débloquer le palier ${nx}</button></div>`;}
+  return h+'</div>';}).join('');
+ return `<div class="card"><div class="verify" style="margin-top:0"><div class="grow"><h2 style="margin:0">🗺️ Les étapes de ton projet</h2><small style="color:var(--mute)">${Object.keys(S.done).length}/6 missions · ${S.xp}/${MAXXP} XP</small></div><button class="btn ghost" onclick="go('cert')">🎓 Mon certificat</button></div><div class="progress" style="margin-top:12px"><div style="width:${Math.round(100*S.xp/MAXXP)}%"></div></div></div>${pal}`;}
+function gate(n){const v=($('#g'+n).value||'').trim().toUpperCase();if(H('prof|'+n+'|'+v)===DATA.prof[n]){S.gates[n]=true;save();toast('🔓 Palier '+n+' débloqué !','good');render();}else toast('Code incorrect.','bad');}
+
+/* ---------- missions ---------- */
+function bars(list){const mx=Math.max(...list.map(x=>x[1]));return `<div class="bars">${list.map(([l,v])=>`<div class="barrow"><span>${l}</span><div class="b" style="width:${Math.round(100*v/mx)}%"></div><b>${v}</b></div>`).join('')}</div>`;}
+function vM1(){return head('m1')+`<p>Avant d’acheter un camion, tu as interrogé <b>120 personnes</b> qui travaillent au Parc des Artisans. Voici les résultats.</p>${hintBox('m1')}
+ <div class="grid2"><div class="card" style="margin:0"><h3>« Que voudriez-vous manger le midi ? »</h3>${bars(SURVEY)}</div><div class="card" style="margin:0"><h3>« Combien êtes-vous prêt·e à payer ? »</h3>${bars(BUDGET)}</div></div>
+ <div class="card"><h3>📍 Les concurrents à moins de 500 m</h3><table class="t"><tr><th>Commerce</th><th>Ce qu’il vend</th><th class="r">Prix moyen</th></tr><tr><td>Friterie Chez Dédé</td><td>Frites, snacks</td><td class="r">6,50 €</td></tr><tr><td>Friterie La Baraque</td><td>Frites, snacks</td><td class="r">6,00 €</td></tr><tr><td>Pizzeria Bella</td><td>Pizzas</td><td class="r">11,00 €</td></tr><tr><td>Big Smash Truck</td><td>Burgers</td><td class="r">9,50 €</td></tr></table></div>
+ <div class="card"><h3>Partie A · Ce que disent les chiffres</h3>${qcm('m1q',Q_M1)}</div>
+ <div class="card"><h3>Partie B · L’analyse SWOT de ton projet de wraps</h3><p style="margin-top:0">Classe chaque phrase dans la bonne case.</p>${classify('m1s',SWOT,SWOT_OPTS)}</div>`+back('m1');}
+function vM2(){return head('m2')+`<p>Le concept est trouvé : <b>${TN()}</b> vendra des wraps ! Ton produit star : le <b>wrap au poulet</b>. Voici sa fiche recette.</p>${hintBox('m2')}
+ <div class="card"><h3>🧾 Fiche recette : 1 wrap au poulet</h3><table class="t"><tr><th>Ingrédient</th><th>Quantité pour 1 wrap</th><th>Prix d’achat</th></tr>${RECIPE.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>
+ <div class="know">💻 <b>Conseil de pro</b> : recopie ce tableau dans <b>Excel</b> et calcule avec des formules. Tu pourras le réutiliser pour tes autres wraps !</div></div>
+ <div class="card"><h3>Partie A · Les calculs</h3>${numq('m2n',N_M2)}</div>
+ <div class="card"><h3>Partie B · Le prix affiché</h3><p style="margin-top:0">Rappel : 70 clients sur 120 veulent payer entre 6 et 8 €.</p>${qcm('m2q',Q_M2)}</div>`+back('m2');}
+function vM3(){const tot=NEEDS.reduce((a,b)=>a+b[1],0);return head('m3')+`<p>Pour ouvrir <b>${TN()}</b>, il faut acheter et payer plein de choses avant même de vendre le premier wrap. Tu prépares ton dossier pour la banque.</p>${hintBox('m3')}
+ <div class="card"><h3>🧮 Ce qu’il faut avant d’ouvrir</h3><table class="t"><tr><th>Besoin</th><th class="r">Montant</th></tr>${NEEDS.map(n=>`<tr><td>${n[0]}</td><td class="r">${eur(n[1])}</td></tr>`).join('')}<tr><th>TOTAL</th><th class="r">?</th></tr></table></div>
+ <div class="card"><h3>Partie A · Le financement</h3>${numq('m3n',N_M3)}</div>
+ <div class="card"><h3>Partie B · Charges fixes ou variables ?</h3><p style="margin-top:0">Une fois ouvert, tu auras des dépenses chaque mois. Classe-les.</p>${classify('m3s',FV,FV_OPTS)}</div>`+back('m3');}
+function vM4(){return head('m4')+`<p>La banque pose LA question : « Combien de wraps devez-vous vendre pour ne pas perdre d’argent ? » C’est le <b>seuil de rentabilité</b>.</p>${hintBox('m4')}
+ <div class="card"><h3>📌 Tes charges fixes par mois</h3><table class="t"><tr><th>Charge</th><th class="r">Par mois</th></tr>${FIXED.map(n=>`<tr><td>${n[0]}</td><td class="r">${eur(n[1])}</td></tr>`).join('')}</table>
+ <p style="margin-bottom:0">Pour simplifier, on calcule avec un prix de <b>7,00 € HTVA</b> par wrap. La TVA n’est pas à toi : tu la reverses à l’État.</p></div>
+ <div class="card"><h3>Les calculs du banquier</h3>${numq('m4n',N_M4)}</div>`+
+ (S.done.m4?`<div class="card sim"><h3>🎛️ Bonus : ton simulateur de bénéfice</h3><p style="margin-top:0">Fais glisser le curseur pour voir ce que tu gagnes selon tes ventes.</p><input type="range" min="0" max="80" value="30" id="simr" oninput="simLive()"><div id="simo" style="font-size:1.1em"></div></div>`:'')+back('m4');}
+function simLive(){const r=$('#simr');if(!r)return;const n=+r.value,b=n*20*4.2-2520;$('#simo').innerHTML=`<b>${n} wraps par jour</b> → ${n*20} wraps par mois → marge ${eur(n*20*4.2)} − charges fixes 2 520 € = <b style="color:${b>=0?'var(--green)':'var(--red)'}">${b>=0?'bénéfice':'perte'} de ${eur(Math.abs(b))}</b> ${n===30?'⚖️ (pile le seuil !)':b>=0?'😃':'😟'}`;}
+
+/* ---------- mission 5 : simulation ---------- */
+function simNew(){S.sim={w:0,cash:1000,rep:50,hist:[1000],log:[],last:null};save();render();}
+function vM5(){const s=S.sim;let h=head('m5')+`<p><b>${TN()}</b> est ouvert ! Tu démarres avec <b>1 000 €</b> de trésorerie. Chaque semaine, ton food truck rapporte de l’argent… mais un imprévu arrive. À toi de décider.</p>${hintBox('m5')}`;
+ if(!s)return h+`<div class="know"><b>Les règles</b><ul><li>Chaque semaine, tu gagnes environ 250 € de bénéfice. Plus ta <b>réputation</b> est haute, plus tu gagnes.</li><li>Chaque décision a des conséquences sur ta trésorerie et ta réputation.</li><li>Objectif : finir la saison avec <b>le plus d’argent possible</b>. Plus de 2 700 € = 30 XP, plus de 2 000 € = 20 XP, sinon 10 XP. Tu peux rejouer pour améliorer ton score.</li></ul></div><button class="btn" onclick="simNew()">🚚 Ouvrir le food truck !</button>`+(S.simBest?`<p>Ton meilleur score : <b>${eur(S.simBest)}</b></p>`:'');
+ h+=`<div class="stats"><div class="stat">📅 Semaine <big>${Math.min(s.w+1,6)}/6</big></div><div class="stat">💶 Trésorerie <big style="color:${s.cash>=0?'var(--green)':'var(--red)'}">${eur(s.cash)}</big></div><div class="stat">⭐ Réputation <big>${s.rep}/100</big></div></div>`;
+ h+=`<div class="cashchart">${s.hist.map(v=>`<div class="${v<0?'neg':''}" style="height:${Math.max(3,Math.round(100*Math.abs(v)/Math.max(3200,...s.hist.map(Math.abs))))}%"><span>${Math.round(v)}</span></div>`).join('')}</div>`;
+ if(s.last)h+=`<div class="debrief"><b>${s.last.title}</b> : ${s.last.txt}<br><small>Trésorerie ${s.last.d>=0?'+':''}${eur(s.last.d)} (dont bénéfice de la semaine : ${eur(s.last.week)}) · Réputation ${s.last.r>=0?'+':''}${s.last.r}</small></div>`;
+ if(s.w<6){const e=EVENTS[s.w];h+=`<div class="event" style="margin-top:18px"><div class="wk">SEMAINE ${s.w+1}</div><h2>${e.t}</h2><p>${e.d}</p>${e.c.map((c,i)=>`<button class="choice" onclick="simPick(${i})">${'ABC'[i]}. ${c[0]}</button>`).join('')}</div>`;}
+ else{const c=s.cash,xp=c>=2700?30:c>=2000?20:10;h+=`<div class="card" style="text-align:center"><h2>🏁 Fin de la saison !</h2><p style="font-size:1.3em">Trésorerie finale : <b>${eur(c)}</b> · Réputation : <b>${s.rep}/100</b></p><p>${c>=2700?'🏆 Gestion de pro : ton entreprise est solide !':c>=2000?'👍 Belle saison, quelques décisions auraient pu rapporter plus.':'😬 Saison difficile… Relis les conséquences de tes choix et retente ta chance !'}</p><div class="verify" style="justify-content:center"><button class="btn ghost" onclick="simNew()">🔁 Rejouer la saison</button><button class="btn" onclick="go('hub')">Retour aux missions →</button></div><p style="color:var(--mute)">XP obtenus pour cette mission : ${xp}${S.simBest?' (meilleur score retenu : '+eur(S.simBest)+')':''}</p></div>`;}
+ return h;}
+function simPick(i){const s=S.sim,e=EVENTS[s.w],c=e.c[i];s.rep=Math.max(0,Math.min(100,s.rep+c[2]));const week=250+(s.rep-50)*5;const d=c[1]+week;s.cash+=d;s.hist.push(s.cash);s.last={title:e.t,txt:c[3],d,week,r:c[2]};s.w++;
+ if(s.w===6)simEnd();save();render();window.scrollTo({top:0,behavior:'smooth'});}
+function xpFor(c){return c>=2700?30:c>=2000?20:c>-1e9?10:0;}
+function simEnd(){const c=S.sim.cash,old=S.simBest?xpFor(S.simBest):0,nw=xpFor(c);if(!S.simBest||c>S.simBest)S.simBest=c;
+ if(nw>old){addXP(nw-old);toast('🏁 Saison terminée ! +'+(nw-old)+' XP','good');}S.done.m5=true;save();}
+
+/* ---------- mission 6 ---------- */
+function vM6(){let h=head('m6')+`<p>La saison est lancée, il faut maintenant un <b>menu</b> à afficher sur le côté du camion et à partager sur les réseaux sociaux. Il doit donner faim et être lisible de loin !</p>
+ <div class="know"><b>🛠️ Outil</b> : Canva (modèle « Menu »). Format conseillé : A4 vertical ou A3.</div>${hintBox('m6')}
+ <div class="card crit"><h3>✅ Ta checklist pour le menu de ${TN()}</h3>${CRIT.map((c,i)=>`<label><input type="checkbox" ${S.m6c[i]?'checked':''} onchange="S.m6c[${i}]=this.checked;save()"> ${c}</label>`).join('')}
+ <p style="margin-bottom:0"><b>🌟 Bonus d’expert</b> : crée aussi un visuel carré (format publication Instagram) pour annoncer l’ouverture, avec un QR code vers ton menu.</p></div>`;
+ if(S.done.m6)h+=`<div class="debrief">🎉 Menu validé par ton professeur ! Ton food truck est prêt à conquérir le Parc des Artisans.</div><div class="verify"><button class="btn" onclick="go('cert')">🎓 Voir mon certificat</button></div>`;
+ else h+=`<div class="gate">🙋 Menu terminé ? Montre-le à ton professeur. Il entrera le code de validation.<input type="text" id="g6" placeholder="Code du professeur" autocomplete="off"><button class="btn green" onclick="m6check()">Valider le menu</button></div>`;
+ return h;}
+function m6check(){const v=($('#g6').value||'').trim().toUpperCase();if(H('prof|6|'+v)===DATA.prof[6]){complete('m6',40);render();}else toast('Code incorrect.','bad');}
+
+/* ---------- certificat ---------- */
+function vCert(){const d=new Date().toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'});
+ return `<div class="cert" style="margin-top:20px"><div class="truck">🚚</div><div style="color:var(--mute);letter-spacing:.1em;text-transform:uppercase">Le Défi Food Truck</div><h2 style="margin-top:12px">Certificat de jeune entrepreneur·e</h2><p>décerné à</p><div class="name">${esc(S.name)}</div><p>fondateur·rice de <b>${TN()}</b></p><div class="rank">${rank(S.xp)}</div>
+ <p class="xp" style="font-size:1.4em">⭐ ${S.xp} / ${MAXXP} XP</p><p>${Object.keys(S.done).length}/6 missions réussies${S.simBest?' · meilleure saison : '+eur(S.simBest):''}</p><div class="progress" style="max-width:420px;margin:10px auto"><div style="width:${Math.round(100*S.xp/MAXXP)}%"></div></div><p style="color:var(--mute)">${d}</p></div>
+ <div class="card"><h3>🪞 Mon auto-évaluation</h3>${['Je sais lire une étude de marché et faire une analyse SWOT.','Je sais calculer un coût matière et un prix de vente HTVA et TVAC.','Je sais faire la différence entre charges fixes et variables.','Je sais calculer un seuil de rentabilité.'].map((t,i)=>`<div class="q"><p class="qt" style="margin-bottom:4px">${t}</p>${['😕 Pas encore','🙂 Plutôt oui','😎 Sans problème'].map((o,j)=>`<label class="opt" style="display:inline-block"><input type="radio" name="ae${i}" ${S.parts['ae'+i]===j?'checked':''} onchange="S.parts['ae${i}']=${j};save()"> ${o}</label>`).join('')}</div>`).join('')}</div>
+ <div class="verify"><button class="btn" onclick="go('hub')">Retour aux missions</button><span style="color:var(--mute)">Montre cet écran à ton professeur.</span></div>`;}
+render();
+</script>
+</body>
+</html>
