@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’Enquête du Bon Grain · Où passe l’argent ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Special+Elite&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ece3d0;--paper:#fffdf7;--kraft:#d8c39a;--kraft2:#c9ae7c;--ink:#22201c;--mute:#6f6758;--line:#d9ccb1;--red:#b3261e;--red2:#fbe3df;--blue:#1d4e89;--green:#2e6b3d;--green2:#e1f1e3;--gold:#b7860b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:17px;line-height:1.5}
+body{background-image:radial-gradient(#d9cdb4 1px,transparent 1px);background-size:18px 18px}
+h1,h2,h3{font-family:"Special Elite","Courier New",monospace;line-height:1.2;margin:0 0 .5em;font-weight:400}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 18px 60px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:6px;padding:10px 18px;font-weight:700}
+.btn:hover{background:#3a362e}
+.btn:disabled{background:#b3aa98;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.sm{padding:6px 12px;font-size:.9em}
+.btn.red{background:var(--red)}
+input[type=text],textarea,select{font:inherit;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:8px 11px}
+input[type=text]:focus,select:focus{outline:none;border-color:var(--blue)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:20px;margin:16px 0;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+.topbar .btn.ghost{color:#fff;border-color:#6b655a}
+.logo{font-family:"Special Elite",monospace;font-size:1.15em}
+.logo span{color:#f0b9b3}
+.grow{flex:1}
+.pill{background:#3a362e;border-radius:99px;padding:4px 12px;font-size:.9em;white-space:nowrap}
+.xp{color:#f3c34b;font-weight:700}
+.folder{background:var(--kraft);border-radius:4px 14px 6px 6px;padding:28px 26px;position:relative;box-shadow:0 6px 0 var(--kraft2);margin-top:26px}
+.folder:before{content:"";position:absolute;top:-18px;left:0;width:200px;height:20px;background:var(--kraft);border-radius:8px 8px 0 0}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font-family:"Special Elite",monospace;font-size:1.1em;padding:2px 12px;transform:rotate(-6deg);letter-spacing:.1em;border-radius:4px;opacity:.85}
+.hero h1{font-size:2.6em;margin-top:10px}
+.tag{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;display:inline-block;font-size:.78em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:4px}
+.t1{background:#ecd6c1;color:#8a4b1f}.t2{background:#dfe3e8;color:#4a5869}.t3{background:#f3e3b5;color:#7c5b06}
+.palier{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px;margin:14px 0}
+.palier.locked{opacity:.5}
+.palier h2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.mcard{text-align:left;background:#fbf6ea;border:1px solid var(--line);border-left:5px solid var(--kraft2);border-radius:6px;padding:14px;color:var(--ink)}
+.mcard:hover:not(:disabled){border-left-color:var(--red)}
+.mcard:disabled{cursor:not-allowed}
+.mcard b{display:block;font-family:"Special Elite",monospace;font-weight:400;font-size:1.1em;margin-bottom:4px}
+.mcard small{color:var(--mute)}
+.mcard .st{float:right;font-size:.85em}
+.gate{margin-top:14px;padding:14px;border:2px dashed var(--red);border-radius:6px;background:#fff6f4;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.know{background:#fff7d6;border:1px solid #ecd98d;border-radius:4px;padding:12px 16px;margin:12px 0;box-shadow:2px 3px 0 rgba(0,0,0,.06)}
+.know ul{margin:6px 0 0;padding-left:20px}
+.hint{background:#eef4fb;border-left:5px solid var(--blue);border-radius:4px;padding:10px 14px;margin:8px 0}
+.verify{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.debrief{background:var(--green2);border:1px solid #b8d9be;border-radius:6px;padding:14px 18px;margin-top:14px}
+.debrief li{margin:5px 0}
+.rule{background:#fff;border-radius:4px;padding:8px 12px;margin:10px 0 0}
+.q{background:#fbf6ea;border-radius:6px;padding:14px 16px;margin:10px 0;border:1px solid #efe6d2}
+.qt{font-weight:700;margin:0 0 8px}
+.opt{display:block;padding:6px 10px;border-radius:4px;cursor:pointer;margin:2px 0}
+.opt:hover{background:#fff}
+.opt.good{background:var(--green2);color:var(--green);font-weight:700}
+.exp{margin-top:8px;color:var(--green)}
+.num{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.num input{width:150px;text-align:right;font-family:"JetBrains Mono",monospace}
+.num .ok{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--green);background:var(--green2);padding:6px 12px;border-radius:4px}
+.doc{background:#fff;border:1px solid #cfc6b3;padding:22px;box-shadow:3px 4px 0 rgba(0,0,0,.08);font-size:.95em}
+.doc h3{margin-bottom:2px}
+.doc .meta{color:var(--mute);font-size:.9em;margin-bottom:10px}
+table.t{border-collapse:collapse;width:100%;margin:8px 0}
+table.t th,table.t td{border-bottom:1px solid #e5dcc8;padding:6px 8px;text-align:left}
+table.t th{font-size:.85em;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);border-bottom:2px solid var(--ink)}
+table.t td.r,table.t th.r{text-align:right;font-family:"JetBrains Mono",monospace}
+table.t tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1.5fr;gap:18px;align-items:start}
+.c{cursor:pointer;border-radius:4px;padding:1px 4px;border:2px dashed transparent;background:#f4f0e6}
+.c:hover{border-color:var(--blue)}
+.c.found{background:var(--red2);border:2px solid var(--red);color:var(--red);border-radius:50%/40%;font-weight:700}
+.c.safe{background:#eee;color:#999;text-decoration:line-through}
+tr.rc{cursor:pointer}
+tr.rc:hover td{background:#f3f7fc}
+tr.rc.found td{background:var(--red2);color:var(--red);font-weight:700}
+tr.rc.safe td{color:#aaa}
+.counter{font-family:"Special Elite",monospace;font-size:1.2em;text-align:center;margin:10px 0}
+.cls{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;border-radius:4px;padding:5px 10px;font-weight:700;font-size:.88em;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.order{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:10px}
+.clue{background:#fff;padding:14px;border-radius:2px;box-shadow:2px 3px 6px rgba(0,0,0,.15);position:relative;font-size:.92em;min-height:120px}
+.clue:before{content:"📌";position:absolute;top:-12px;left:50%;transform:translateX(-50%)}
+.clue:nth-child(odd){transform:rotate(-1.5deg)}.clue:nth-child(even){transform:rotate(1.2deg)}
+.clue.lock{background:#e9e2d2;color:#9a907c;display:grid;place-items:center;text-align:center}
+.clue>b{font-family:"Special Elite",monospace;font-weight:400;display:block;margin-bottom:4px}
+.cert{text-align:center;border:2px solid var(--ink);padding:30px;background:var(--paper);outline:6px double var(--kraft2);outline-offset:6px}
+.cert .rank{font-size:1.8em;font-family:"Special Elite",monospace;color:var(--red);margin:8px 0}
+.cert .name{font-size:1.8em;font-family:"Special Elite",monospace}
+.progress{height:10px;background:#e3d8c0;border-radius:99px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,var(--blue),var(--red))}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:6px;transition:transform .25s;z-index:20;max-width:90vw;text-align:center;font-weight:700}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast.good{background:var(--green)}#toast.bad{background:var(--red)}
+.modal{position:fixed;inset:0;background:rgba(34,32,28,.55);display:grid;place-items:center;z-index:30;padding:20px}
+.modal .card{max-width:640px;max-height:85vh;overflow:auto;margin:0}
+dt{font-weight:700;color:var(--blue);margin-top:10px}dd{margin:2px 0 0}
+.foot{margin-top:30px;color:var(--mute);font-size:.85em;text-align:center}
+.foot button{background:none;border:0;color:var(--mute);text-decoration:underline}
+.crit label{display:block;padding:4px 0}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}.cls{grid-template-columns:1fr}.hero h1{font-size:2em}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<div id="modal"></div>
+<script>
+"use strict";
+const DATA = {"clue":{"m1":"uMvb+YHf/RQkSSjZ6L9DPGhlxZLxUWYXELqVvE1vGSmblK9GbwGT+OX/BHmqA+mV3g1pJZG4w/gyAmWKr9b5Hij2Pivd/XFKAInqz714FCz4t5lFMTcN4dDvUWoVP4vgwQJuBijBnLpgKAFvz4upVRZBYg==","m2":"uMvZ14HetBYDXivG+rlYcGwkyYSlAncDXriB/wV4V41IlKxCcwbUqq/uGi9BSBFsiEg8YpFgY2pwTDXNuYqg7aB32a7B6DFKQtK12v8qm9x0+MNVL0Ixw4L4QWxZOcHv2QF5RyzdmKVu","m3":"uMvx3IbbukRraWbP+rZJaQwm9oT2DzBCJfGczwAlAyrjJXRRXEPY94uxXioFoKCN7wl6I97ourZITmWesdX9dd3bEb/MsC9WUI32yqN/Di2DMAETexxlyOSlLDMSKM2k","m4":"uMvv7ILAqhZJfnrf7KRLYQ089vKzHlYDOfGc0lNrDmvjh7RHXFDc4Y3gASpTrevO4R84fJd+GCYWXTKEoYCsdVk43POSoHQFAInqyLhxEz/Rl48=","m5":"uMvw54fWG5YQSSna6rkQfnZx25i7R3tPQ6mF+VN/QCSH2a9VYlKCv7zuGTtcmrzOgUTt0xu+x61uHCfY7dqtSGFnn6mGvHsWRYLpjO9rAyStto5fdAdkj8L5F20aKM3uxhVzTWfTmrAuIgIkyoSkFwhWJuc0awQvcZL5jL5TcgLh+g=="},"m1z":["ivy34vs39w","155xpaiwm7j","1uxrida1u2r","onxte6o7g5"],"m1zd":"dCFQfYei7VU7RnjnvvMGEUZ9b0e1DTlaafKb9xcwMlbnzP1PMA+N6NjuUWxNrrbM4lIuZJ711waeRz/LicnhXE9pjaqX7X8PcZL0oLV1CiciesVdc1crjaTzbjpbZdej6EVlQ2Tc3OYYGkB4wYa7GDcTZ1JCsUlrP5C9xf8KNQ2TvsCKDD5hoffFoRYhYMTuwr1ERHTR1ci0MVM42+nVSYdELcjkp11qWmjV84IYfZ/dQOejPDFTZ4OKrFczAKgwG7BQVkdkrtb1HGZKaam3/wgwZZvq0r9afjeJ7tz9TSl3473Ko0UTZ4PvgfwTFT+fimclZR5t1L+WGmVGdwBYDB46HzGXvaIWcA8w0PXpK2weK4/k1CAhDSqykaZOTRQvt8T+AnocnPCSpAc+NM742v8aN3rZ+Ia/HBZ0s7zBvVtFfsD/z6ZgV3OFn8/8cBYyyvqdHypcKpW2lUUrXjuHuv1XZEMpndviYnLU1BQWrF99Eo0Ok+gVCUKf/ZS9S2hdlaXB8g4oQJWvk6pIOWbIqoGmDEYmq6yHrG1Ue5fqyO1uSTuRk85QcwIinL6FAnsLdIGyhVsvBTyIzPpDewswmZXqJyJFOOHHrhhtDjpLFOobFUiW5MDxFjslgvzD5Rt/fKKdw5o4ZUXz5IKzS0JpvKrb4jIaecI=","m1n":["21q5cj7bvzu","d2280nwl69","1q33885b2qt"],"m1nx":["GztVMNT4vUp6EmXJm+oWel48jsD3EDNSEPeI6lExSm2z0u8CVwDeroX9BjZfmrXOiESy0UWywpxOAzzJgYjwSg1tnq/H6DGUqH7q270kSnZBFEEcTGRz07S8FlorDOiulVR8ASefyu4XLlVqNjooA3IKcLQ=","HAJhY8Ot5g4pXo491K5EOh10icDnDjFWED4qd08lOSHlh7kCKHat1IX8ATYPlKXOikhoY8l/Z2oVQT+Eyg==","fWEZb8m88NGV7GecxKpIJw1qkdftQD1VBeqE6VMmisk52vBCQgCc9twBjXxJz/XczBY/IwseRuNeGyWYkcbxD14/yeuE8n8dVp65guJ5FnuE"],"m2n":["fx0f1176hc","1dq06m9a6nt","1prdv71rg0e"],"m2nx":["eHgRctmn8Rg/Vg7G+fZXMlNjhdyMQHBUJrDe5ActITfux6MeZUyJv7i5WOqzGKXPqRNY","eHgYcNlvRKQlUGzp9qkGYF43kw5fq0oGJqeLOaCoS2H0vb9fRlrR+o67BWxml62P7kh+JonqgdMDWHeC/5C9EAM4tKrIq29CZsP+hL4GWGbS9s0=","eHgQddlNRxMsTHWKNw9ELgtqkdftQD9XBeqIOuOqVGT32P1SGVKI4dbiR2cI2+ybmAk/OZp8YGUNHSDIxMTxDF0o0+OUu2VWTIn4mP1jC3vT84NWGR4="],"m2q":["28wiz7clcb6"],"m2qx":["i9QAccq9k221v+vL2/ADER5iiZzTLj9UJ/HEhHR8FK5QVI8RH2fy/teSMicS27mM1jZhfdC5hMI5WWbM/oBZ1aZg0bWOzAVUJpLo24RP14EN6Z0hHhB/1qW5NBJSd9/h8wYDXTrN3L8sFV1kjdS6Lx1UZPXYqHMISYi3074jAVGLuta3JgN0jfBibD1YOIn9y7t/eXqSo9a+gI6PjeiIrQlif5jgjV0FIH6d68tAH2AvkOGzVA95YpOG4F9D"],"m3n":["1srw8qmqwr0","29dldaq9p7n","rv2my143ri","1c2uantm93y"],"m3nx":["eWIYYdKs7AkpXmiKwq5ENh15l8D1CSdVA/Ce6UEvQHChxuYCQELSrJLyADtdin18FFh/M9e8jKQJAzLIh8D1Q0kxx+CW8nIYAJ4bQOJxAi/EuA==","e2QQYRsFQBY3V3Xx/qkGIlx4ncynXRNEZa+EuQIkHSvnQDgMJFHY9IqrQCp+l7GPsw==","e2QAgk6u4wY1QIZG47gKcEF0jdC1AksaNraX91w6Vyr2o/0eJELB+J+rRn59l6rd7Ut+JolfQZ0LTHaU8pCrVR80o+A=","e2QAgm6v4RopVHtIDQNVfkAll9M1v6lYO/H8tghoQj+yO0sGK1qRh9joVCdMiLnDpQg8cvzhiOWX8fia7oGlDh5MmKzYvXBJdYHCFk+NZ2GKq99QNgws1+bwUhNcatm18F9oCjfX0fc="],"m3q":["2bv6shdiz61","1yl3plo2yx8"],"m3qx":["C7ag2IP/1207XGaZTA4lPltrqrvjCG0TOKOQxS0tRm23ltsriJie94vAOytb0qrewjwze930wY5wU2aZHU3YOkpp2+ODXOqjZ8GrmNlPWWaAupkvD1s8ya/wNw1GaoquvSkPS3SPwLk8CQnUBcOwOB1WMODDPtPkToG2yLp2AuFH6dWvMFk=","DToALoT+xT8hXCifrtYnIR49iZ3SIj4bOhJdzigkUT7y0cA8a13HuZ7YfijQN0GawSdhf9WuwNs1HHvYs4DcPBYpno7InS5fatWlnsZPRWbVvcwzHl940KOjIUFZbNm7t2dGa26P3LI5W0B52tC2Kw1XMOPTriQcSZnlm64wB1SL9cjjMxl+hOrE5CgRapL00OkzfDsiKNO4BC5yjenGDMtwPw=="],"m4s":["1o1ms7cclqv","gin2uwtxtl","10p6111fn1f","da16igp0qb","24bgsz27whw","fhd0q1m0p9"],"m4sd":"dCFzHPmA2nmQs7N+zYg5UV4p/qKEcENRHe2niXFETRLZhIp+Sm7tx7qsFQ9+oJr6ygUBRvWw5pcCWVu7lPeLMeqURoOl3BJ+40XH69gXbkG95OkzFmhWpZW8Mx9tUaKMiAcaclGp/sUyKScL7djabz4JHsKgnCYEZNw0M94sHnrosPrSMAVA54zJh3tfFL8sMecqf1euhrmMc3tT49jn1lbWo0fFsDFZRiH22r94W0kV1d+GaVNhCfCGlyocfeh27ed/A3NNnfOAAIWKtDcyzDCHprOb/8Z5TDO7k6OYJxYWFnAxhXBxGYbhtpp7KBStxoSVUnneQ25T1RRy/m2K8SsxPwr33JMjo4VEr4DWKQoxJKFwNcUGZET859suRG5Ri9vNJ0V8spTzT+4PIfSXbTj9rJu2k+/ScF0Xv5PnxC1tNLOHpdgWalCfybaCGHIR5Ov6Pks=","m4n":["iew6kf9x7e"],"m4nx":["fGYQZtKs4wwuQHCKu5pFY1o2kZHrCCFKfqCudOCsC2HwxPhTbAmRodK9czED1PKI41JiO7jwf2JVHDWY+IuiQhJNlrqR+3RZeeZndFZxcWbe6NYSepzEP/SiUgRdbY2hplA/CibcgKMlbEs7g9S0WSYLPP+H0wh7Tg=="],"m4o":["1535jrqsq9b","6pks0htt49","1f4g3zq977k","ncuvqx6vh3"],"m4od":"dDsSfZ/iw0RKADHYkfQafg4nt9y4WCUUUa7Wr/ivfsE5ibFPEkWS+IriMycF2b3Uywt7Jdbw7qpdH3HLjcW6QxJ6qbuGoXxdDtCph6IoPn7Jt9tVTFwn0/ugK3YYII3+yQRuBi+O6+xdYkE9ut36W2YeU/6YtEhtZJm4x/RKGxyM9ZD+ESkh0r+H0EZoMND57fZLUyPfiIq6dBI3qaWLoXO5j8C4wll9PjDK4tV+F1sz2uC1PnANMo+BywRqDC7JqPBbIxEridWtV3MNWb2Uqwk2OZL9w/kLH3CIp4vmMS4xyurdnhIHO9qgoHaz0v2ct8ruYRYtrq/IRX4NTof/nUQ6dmHI5PVRFAw22eSwJyETIMaewhVuR3Wy4vMcZgEljdqqA3MLv67Ys0RscY7/ka5YVmvavYerPhw11/KD3BZeZZbwog==","m4q":["1famtygwhto"],"m4qx":["BD1NL5Lp0W07WGGI/WXrNlc4zJPGJCJJKxJciIfoFD+82Mw1IlTbo9vDKy8SwLmX1HMsbt/9kcY/SMsWuYGbOV4lzbEkFxlVdMG2g9hPRmLJus0wCUJ40K/wKwQTesGmtiQSAA=="],"m5z":["1qbkairhsak","2fxkwk1e5bm","12ryrg7pheo","1438nsd3wz9"],"m5zd":"dCFDfZv86gs7UH3mr7M2N1IZwZv2AzJWc6yd8iUmWCb2iuFEO1/E+dy6Pyhe0LmI8EZwacKgwQ35T27X9jsySEEq9rCVgA9Wf8Dwjr1nBGXAtNtfGUgzxvi/EmsCeMz38hAPQHbIn64AZlk5lcfnX0YYc/rJ/BE7I4fhi+RCE07B9z9uRzNihqPcrQIddMvxAVTmEGuf8hgZgXt4zfGMoCwSL5Ht0AJrIGGW7I5bIhNxxqSiDComZpDP6URzNCGOkKUCWm5v/9i5AndTc6edrR9uc5Ogk7UaKSHAvjpxVyZBmO+NJbC6NIegirMTXOFS8Y+sZ1c6naeYXmceQci4gF50WySburIKJYq+f7i7TXBUO8PJokV9Uh+wzuUDdFJzs8jlfzsKv7vAs0A2bcXqjIJbMz7w/9H5C1YnyfbUo1tCObINHO14BHzX8NSsKFojOkQmWntAcNf4+1JvWWyztO5Qb1503Z9Hl2j067GWtxBvHSGtxPtLJAXIztXhRHoB3LmT5U11IYAQMzCLL3SJozwaCxxgwJ/E8GNVfNGol6I1CGbYmYAQeBV8heyfA2mhuICV9gRsFD/ZnqYBalQ71Es9HGoLOaaH5wJiBD1fK/EDYBmOqZquVG4jieb26Q98c82hlK8XGy+apL7jCVU3x/GbsDNRLTAn/B0pHDrK+4ns4ws7m/fPCWkRN9+rFIwpFnSajowAIQgt6dSqSjkBPKScygsmQ42l2f0=","m5n":["bdybekmzdk","20cke7lug"],"m5nx":["cWYAbNm/5hUwXn6X2KFdOxZomMj3HyhTUuKa7FEoUnSzBFaHQA+OrYWwRntPx/+ey0o=","emcQa8C08/KLQWqQp5JVfwQontDnDDFUe6CudOCtC2DzwfpTeBaZjNm9AQ=="],"m5q":["dfqmfqx45y"],"m5qx":["HToAN4rtzW0zWGCf/WXrIVE/iYDMIm1WIb+B2iFo9+vylE3Z0lDCtpXRO2Ze1Kve3DwofJKyIg1wUOo/R4XJMlprzOOK3wRLc8C2i5NPYG2GrS7pD19p1a+iM0FDddm88y0UT3TNkLgsW092w8H5PQ1BMPTZH+gJQp+w3rE1HVCLvcyuIAQ9j3whXDkTcYvojA=="],"prof":{"2":"2bqshcgvpy5","3":"1evv078fppy","6":"5b8jgazwev"}};
+function cyrb53(str,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);}
+const H=s=>cyrb53('GRAIN|'+s,23);
+function dec(b64,key){try{const bin=atob(b64);const kb=new TextEncoder().encode('K|'+key);const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++){out[i]=bin.charCodeAt(i)^kb[i%kb.length]^((i*37+3)&255);}return new TextDecoder().decode(out);}catch(e){return '';}}
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg,kind){const t=$('#toast');t.className='';t.textContent=msg;void t.offsetWidth;t.className='show '+(kind||'');clearTimeout(toast._t);toast._t=setTimeout(()=>t.className='',2600);}
+const eur=(n,d)=>Number(n).toLocaleString('fr-BE',{minimumFractionDigits:d??2,maximumFractionDigits:d??2})+' €';
+
+/* ---------- état ---------- */
+const KEY='enquete-bon-grain-v1';
+function fresh(){return {name:'',xp:0,done:{},parts:{},hints:{},gates:{},cls:{},found:{},miss:{},ord:{},m6c:{},view:'home'};}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh();}catch(e){S=fresh();}
+S=Object.assign(fresh(),S);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function addXP(n){S.xp=Math.max(0,S.xp+n);save();}
+function go(v){S.view=v;save();render();window.scrollTo(0,0);}
+function complete(id,pts){if(!S.done[id]){S.done[id]=true;addXP(pts);toast('🔎 Fuite démasquée ! +'+pts+' XP','good');}save();}
+const MAXXP=180;
+function rank(x){if(x>=160)return '🕵️ Détective de la gestion';if(x>=120)return '💼 Consultant·e senior';if(x>=60)return '📋 Consultant·e junior';return '📎 Stagiaire enquêteur·rice';}
+
+/* ---------- contenu ---------- */
+const MISSIONS={
+ m1:{n:1,p:1,t:'La facture du meunier',d:'Compare la facture au bon de livraison et repère les erreurs.',pts:30},
+ m2:{n:2,p:1,t:'Le mystère du croissant',d:'Calcule les marges : un produit fait perdre de l’argent…',pts:30},
+ m3:{n:3,p:2,t:'La réserve et la poubelle',d:'Inventaire du stock et invendus : combien part à la poubelle ?',pts:25},
+ m4:{n:4,p:2,t:'Les clients qui ne paient pas',d:'Fais le point sur les factures clients et organise les relances.',pts:25},
+ m5:{n:5,p:3,t:'Le relevé bancaire',d:'Traque les dépenses inutiles sur le compte de la boulangerie.',pts:30},
+ m6:{n:6,p:3,t:'Le rapport au patron',d:'Rédige dans Word ton rapport d’enquête pour M. Delvaux.',pts:40}
+};
+const HINTS={
+ m1:['Compare ligne par ligne : la quantité facturée doit être celle reçue sur le bon de livraison. Puis refais chaque multiplication quantité × prix.','Relis « Ce que tu sais » : il y a un accord sur une remise, et le taux de TVA des produits alimentaires en Belgique est de 6 %.'],
+ m2:['Coût de revient = tous les coûts pour fabriquer UN croissant (ingrédients + main-d’œuvre et énergie). Additionne les lignes de la fiche.','Marge = prix de vente HTVA − coût de revient. Si le résultat est négatif, chaque vente fait PERDRE de l’argent. Perte mensuelle = perte par pièce × pièces par jour × jours d’ouverture.'],
+ m3:['Valeur du stock = pour chaque produit, quantité × prix unitaire, puis on additionne tout. Astuce : un tableau Excel avec =B2*C2 et =SOMME() va très vite.','Invendus = pains produits − pains vendus. Taux = invendus ÷ production × 100. Coût mensuel = invendus × coût de revient d’un pain × jours d’ouverture.'],
+ m4:['Une facture est « en retard » si elle n’est pas payée ET si sa date d’échéance est avant aujourd’hui (15 décembre).','Une relance va toujours du plus gentil au plus sévère : d’abord on rappelle poliment, à la fin on passe par la justice.'],
+ m5:['Lis bien le post-it de M. Delvaux : il explique ce qui a changé dans la boulangerie. Une dépense qui ne correspond plus à rien est une fuite.','Il y a 4 dépenses inutiles : une ancienne assurance, un appareil en double, un abonnement qui n’a rien à faire sur un compte professionnel, et une publicité qu’il ne veut plus.'],
+ m6:['Utilise les styles de Word (Titre 1, Titre 2) : c’est ce qui permet de créer une table des matières automatique, comme pour ton TFE !']
+};
+const LEX=[
+ ['Bon de livraison','Document qui accompagne la marchandise. Il indique ce qui a réellement été livré. On le signe à la réception.'],
+ ['Facture','Document qui demande le paiement. Elle doit correspondre à ce qui a été commandé ET livré.'],
+ ['Remise','Réduction de prix accordée par le fournisseur (par exemple 5 % pour un bon client).'],
+ ['TVA','Taxe sur la valeur ajoutée. En Belgique : 6 % pour la plupart des produits alimentaires, 21 % pour la plupart des autres biens et services.'],
+ ['Coût de revient','Tout ce que coûte la fabrication d’un produit : matières premières, main-d’œuvre, énergie…'],
+ ['Marge','Prix de vente HTVA − coût de revient. C’est ce que l’entreprise gagne sur chaque produit.'],
+ ['Inventaire','Comptage de tout ce qu’il y a en stock, à une date donnée, avec sa valeur.'],
+ ['FIFO','First In, First Out : premier entré, premier sorti. On utilise d’abord les produits les plus anciens.'],
+ ['Invendus','Produits fabriqués mais pas vendus. Pour une boulangerie, ils finissent souvent à la poubelle.'],
+ ['Échéance','Date limite à laquelle une facture doit être payée.'],
+ ['Créance','Argent qu’un client doit à l’entreprise.'],
+ ['Mise en demeure','Lettre officielle (souvent recommandée) qui exige le paiement avant une date, sous peine de poursuites.'],
+ ['Trésorerie','L’argent réellement disponible sur le compte de l’entreprise.'],
+ ['Agios','Intérêts que la banque fait payer quand le compte est dans le rouge.']
+];
+const CLUES={m1:'Factures non vérifiées',m2:'Le croissant',m3:'Surproduction',m4:'Mauvais payeur',m5:'Dépenses inutiles'};
+const CLUEKEY={m1:()=>S.parts.m1n2,m2:()=>S.parts.m2n2,m3:()=>S.parts.m3n3,m4:()=>S.parts.m4n0,m5:()=>S.parts.m5n0};
+
+/* ---------- rendu ---------- */
+function topbar(){if(!S.name)return '';return `<div class="topbar"><a href="index.html" class="btn ghost sm" style="text-decoration:none">🏠 Accueil</a><div class="logo">🔎 L’Enquête du <span>Bon Grain</span></div><div class="grow"></div><span class="pill">👤 ${esc(S.name)}</span><span class="pill">${rank(S.xp)}</span><span class="pill xp">⭐ ${S.xp} XP</span><button class="btn ghost sm" onclick="lexique()">📖 Lexique</button>${S.view!=='hub'?`<button class="btn ghost sm" onclick="go('hub')">🗂️ Le dossier</button>`:''}</div>`;}
+function render(){if(!S.name)S.view='home';const v={home:vHome,hub:vHub,m1:vM1,m2:vM2,m3:vM3,m4:vM4,m5:vM5,m6:vM6,cert:vCert}[S.view]||vHub;
+ $('#app').innerHTML=topbar()+`<div class="wrap">${v()}<div class="foot">L’Enquête du Bon Grain · jeu de gestion · Entreprises, personnes et chiffres fictifs.${S.name?` · <button onclick="resetAsk()">Changer de joueur</button>`:''}</div></div>`;}
+function hintBox(id){const used=S.hints[id]||0,list=HINTS[id]||[];let h=list.slice(0,used).map((t,i)=>`<div class="hint">💡 <b>Coup de pouce ${i+1}</b> : ${t}</div>`).join('');if(used<list.length&&!S.done[id])h+=`<button class="btn ghost sm" onclick="useHint('${id}')">💡 Coup de pouce ${used+1}/${list.length} (−1 XP)</button>`;return h;}
+function useHint(id){S.hints[id]=(S.hints[id]||0)+1;addXP(-1);render();}
+function head(id){const m=MISSIONS[id];const t=['','t1','t2','t3'][m.p],l=['','Palier 1 · Essentiel','Palier 2 · Confirmé','Palier 3 · Défi'][m.p];return `<div style="margin-top:14px"><span class="tag ${t}">${l}</span></div><h1 style="margin-top:8px">Piste ${m.n} · ${m.t}</h1>`;}
+function back(id){return S.done[id]?`<div class="debrief" style="background:#fff;border-color:var(--red)">📌 <b>Pièce ajoutée au dossier :</b> ${dec(DATA.clue[id],CLUEKEY[id]())}</div><div class="verify"><button class="btn" onclick="go('hub')">Retour au dossier →</button></div>`:'';}
+function lexique(){$('#modal').innerHTML=`<div class="modal" onclick="if(event.target===this)$('#modal').innerHTML=''"><div class="card"><h2>📖 Lexique de l’enquêteur</h2><dl>${LEX.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><div style="margin-top:16px"><button class="btn" onclick="$('#modal').innerHTML=''">Fermer</button></div></div></div>`;}
+function resetAsk(){$('#modal').innerHTML=`<div class="modal"><div class="card"><h2>Changer de joueur ?</h2><p>Toute la progression de <b>${esc(S.name)}</b> sur cet ordinateur sera effacée.</p><div class="verify"><button class="btn red" onclick="S=fresh();save();$('#modal').innerHTML='';render()">Oui, effacer</button><button class="btn ghost" onclick="$('#modal').innerHTML=''">Annuler</button></div></div></div>`;}
+
+/* ---------- composants ---------- */
+function qcm(p,qs,off){off=off||0;return qs.map((q,k)=>{const i=k+off;const d=S.parts[p+i];return `<div class="q"><p class="qt">${q.q}</p>${q.o.map((o,j)=>{const L='ABC'[j];return `<label class="opt ${d===L?'good':''}"><input type="radio" name="${p}${i}" value="${L}" ${d?'disabled':''} ${d===L?'checked':''}> ${o}</label>`;}).join('')}${d?`<div class="exp">✅ ${dec(DATA[p+'x'][i],p+i+d)}</div>`:`<button class="btn sm" style="margin-top:6px" onclick="qcheck('${p}',${i})">Vérifier</button>`}</div>`;}).join('');}
+function qcheck(p,i){const r=document.querySelector(`input[name="${p}${i}"]:checked`);if(!r){toast('Choisis une réponse.');return;}
+ if(H(p+'|'+i+'|'+r.value)===DATA[p][i]){S.parts[p+i]=r.value;save();toast('Bonne réponse !','good');maybe();render();}else{addXP(-1);render();toast('Pas tout à fait… relis les documents (−1 XP)','bad');}}
+function normNum(v){v=String(v).replace(/[\s€%]/g,'').replace(/[−–]/g,'-').replace(/pains?|croissants?/ig,'');if((v.match(/[.,]/g)||[]).length>1||/^-?\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');v=v.replace(',','.');const n=parseFloat(v);return isNaN(n)?null:n.toFixed(2);}
+function numq(p,qs,off){off=off||0;return qs.map((q,k)=>{const i=k+off;const d=S.parts[p+i];const shown=d?(q.u==='€'?eur(+d):(+d).toLocaleString('fr-BE')+' '+q.u):'';return `<div class="q"><p class="qt">${q.q}</p><div class="num">${d?`<span class="ok">✅ ${shown}</span>`:`<input type="text" id="${p}${i}" inputmode="decimal" placeholder="0" onkeydown="if(event.key==='Enter')ncheck('${p}',${i})"><span>${q.u}</span><button class="btn sm" onclick="ncheck('${p}',${i})">Vérifier</button>`}</div>${d?`<div class="exp">${dec(DATA[p+'x'][i],p+i+d)}</div>`:''}</div>`;}).join('');}
+function ncheck(p,i){const n=normNum($('#'+p+i).value);if(n===null){toast('Écris un nombre.');return;}
+ if(H(p+'|'+i+'|'+n)===DATA[p][i]){S.parts[p+i]=n;save();toast('Exact !','good');maybe();render();}else{addXP(-1);toast('Ce n’est pas le bon résultat… refais ton calcul (−1 XP)','bad');}}
+function classify(id,items,opts){const m=S.cls[id]||(S.cls[id]={});const ok=S.parts[id];
+ let h=items.map((t,i)=>`<div class="cls"><span>${t}</span><div class="chips">${Object.entries(opts).map(([k,l])=>`<button class="chip ${m[i]===k?'on':''}" ${ok?'disabled':''} onclick="S.cls['${id}'][${i}]='${k}';save();render()">${l}</button>`).join('')}</div></div>`).join('');
+ if(ok)h+=`<div class="debrief">${dec(DATA[id+'d'],items.map((x,i)=>m[i]).join(''))}</div>`;
+ else{const n=Object.keys(m).length;h+=`<div class="verify"><button class="btn" ${n<items.length?'disabled':''} onclick="ccheck('${id}',${items.length})">🔍 Vérifier</button><span style="color:var(--mute)">${n}/${items.length} classés</span></div>`;}return h;}
+function ccheck(id,len){const m=S.cls[id];let err=0;for(let i=0;i<len;i++)if(H(id+'|'+i+'|'+m[i])!==DATA[id][i])err++;
+ if(err){addXP(-1);render();toast('Il reste '+err+' erreur'+(err>1?'s':'')+'… (−1 XP)','bad');}else{S.parts[id]=true;save();toast('Classement parfait !','good');maybe();render();}}
+/* zones cliquables : repérer les anomalies */
+function zc(id,cid,txt){const f=(S.found[id]||[]).includes(cid),w=(S.miss[id]||[]).includes(cid);return `<span class="c ${f?'found':w?'safe':''}" onclick="zclick('${id}','${cid}')">${txt}</span>`;}
+function zclick(id,cid){S.found[id]=S.found[id]||[];S.miss[id]=S.miss[id]||[];if(S.parts[id+'z']||S.found[id].includes(cid)||S.miss[id].includes(cid))return;
+ if(DATA[id+'z'].includes(H(id+'|'+cid))){S.found[id].push(cid);const n=DATA[id+'z'].length;if(S.found[id].length===n)S.parts[id+'z']=true;save();toast(S.found[id].length===n?'🎯 Toutes les anomalies sont trouvées !':'🔴 Anomalie repérée !','good');maybe();}
+ else{S.miss[id].push(cid);addXP(-1);toast('Ici, tout est correct (−1 XP)','bad');}render();}
+function zcount(id){const n=DATA[id+'z'].length,f=(S.found[id]||[]).length;return `<p class="counter">🔴 Anomalies trouvées : <b>${f}/${n}</b></p>`+(S.parts[id+'z']?`<div class="debrief">${dec(DATA[id+'zd'],(S.found[id]||[]).slice().sort().join(','))}</div>`:'');}
+function all(p,n){for(let i=0;i<n;i++)if(!S.parts[p+i])return false;return true;}
+function maybe(){
+ if(S.parts.m1z&&all('m1n',3))complete('m1',30);
+ if(all('m2n',3)&&all('m2q',1))complete('m2',30);
+ if(all('m3n',4)&&all('m3q',2))complete('m3',25);
+ if(S.parts.m4s&&all('m4n',1)&&S.parts.m4o&&all('m4q',1))complete('m4',25);
+ if(S.parts.m5z&&all('m5n',2)&&all('m5q',1))complete('m5',30);
+}
+
+/* ---------- accueil & dossier ---------- */
+function vHome(){return `<div style="margin-bottom:10px"><a href="index.html" class="btn ghost sm" style="text-decoration:none;display:inline-block">← Retour à l’accueil</a></div><div class="folder hero"><span class="stamp">CONFIDENTIEL</span><h1>L’Enquête du Bon Grain</h1><p style="margin-top:0;color:#5a4a2c">Dossier n° 2026-117 · Où passe l’argent de la boulangerie ?</p>
+ <div class="card"><p>Tu viens d’être engagé·e comme <b>consultant·e junior</b> chez <b>Gestion Express</b>, un bureau qui aide les petites entreprises en difficulté.</p>
+ <p>Ton premier client : <b>M. Delvaux</b>, patron de la boulangerie-pâtisserie <b>Au Bon Grain</b>. Ses clients sont nombreux, ses produits sont bons… et pourtant, son compte en banque est dans le rouge chaque fin de mois. Il ne comprend pas.</p>
+ <p>« Je travaille de 4 h du matin à 19 h, et l’argent disparaît ! Trouvez où il part, sinon je devrai fermer. »</p>
+ <p><b>Ta mission : suivre 5 pistes, trouver les fuites d’argent et remettre ton rapport au patron.</b></p>
+ <div class="know"><b>Comment ça marche ?</b><ul><li>3 paliers : 🥉 <b>Essentiel</b> (pour tout le monde), 🥈 <b>Confirmé</b>, 🥇 <b>Défi</b>. Avance à ton rythme.</li><li>Chaque piste résolue ajoute une <b>pièce à conviction</b> au dossier et rapporte des <b>XP</b>. Une erreur coûte 1 XP.</li><li>Bloqué·e ? Prends un <b>coup de pouce</b> (−1 XP). Calculatrice et Excel autorisés !</li><li>À la fin de chaque palier, appelle ton professeur pour obtenir le <b>code</b>.</li></ul></div>
+ <form onsubmit="event.preventDefault();start()" class="verify"><input type="text" id="nm" placeholder="Ton prénom et la première lettre de ton nom" maxlength="40" required style="flex:1;min-width:240px"><button class="btn">Ouvrir le dossier →</button></form></div></div>`;}
+function start(){const v=$('#nm').value.trim();if(!v)return;S.name=v;go('hub');}
+function vHub(){
+ const board=Object.keys(CLUES).map(id=>S.done[id]?`<div class="clue"><b>Piste ${MISSIONS[id].n} · ${CLUES[id]}</b>${dec(DATA.clue[id],CLUEKEY[id]())}</div>`:`<div class="clue lock">❓<br>Piste ${MISSIONS[id].n}<br>non résolue</div>`).join('');
+ const pal=[1,2,3].map(p=>{const open=p===1||S.gates[p];const ms=Object.entries(MISSIONS).filter(([,m])=>m.p===p);
+  const t=['','t1','t2','t3'][p],nm=['','🥉 Palier 1 · Essentiel','🥈 Palier 2 · Confirmé','🥇 Palier 3 · Défi'][p],sub=['','Pour tout le monde · ~50 min','~40 min','Pour les plus rapides'][p];
+  let h=`<div class="palier ${open?'':'locked'}"><h2>${nm} <span class="tag ${t}">${sub}</span></h2><div class="missions">`+ms.map(([id,m])=>`<button class="mcard" ${open?`onclick="go('${id}')"`:'disabled'}><span class="st">${S.done[id]?'✅ Résolue':open?'▶ À faire':'🔒'}</span><b>Piste ${m.n} · ${m.t}</b><small>${m.d}</small><br><small class="xp" style="color:var(--gold)">+${m.pts} XP</small></button>`).join('')+'</div>';
+  if(p<3){const nx=p+1,ok=ms.every(([id])=>S.done[id]);
+   if(S.gates[nx])h+=`<div class="gate">✅ Palier ${p} validé par le professeur.</div>`;
+   else if(ok)h+=`<div class="gate">🙋 <b>Palier ${p} terminé !</b> Appelle ton professeur pour qu’il entre le code.<input type="text" id="g${nx}" placeholder="Code du professeur" autocomplete="off"><button class="btn red" onclick="gate(${nx})">Débloquer le palier ${nx}</button></div>`;}
+  return h+'</div>';}).join('');
+ return `<div class="folder"><div class="verify" style="margin-top:0"><div class="grow"><h2 style="margin:0">🗂️ Dossier Au Bon Grain · le tableau d’enquête</h2><small>${Object.keys(S.done).length}/6 pistes · ${S.xp}/${MAXXP} XP</small></div><button class="btn ghost" onclick="go('cert')">🎓 Mon certificat</button></div><div class="board">${board}</div></div>${pal}`;}
+function gate(n){const v=($('#g'+n).value||'').trim().toUpperCase();if(H('prof|'+n+'|'+v)===DATA.prof[n]){S.gates[n]=true;save();toast('🔓 Palier '+n+' débloqué !','good');render();}else toast('Code incorrect.','bad');}
+
+/* ---------- piste 1 ---------- */
+function vM1(){return head('m1')+`<p>M. Delvaux paie ses factures sans jamais les lire : « Je fais confiance ! » Tu prends la dernière facture de son fournisseur de farine et tu la compares au bon de livraison qu’il a signé.</p>
+ <div class="know"><b>📁 Ce que tu sais</b><ul><li>La Minoterie Dufour accorde à M. Delvaux une <b>remise de 5 %</b> sur toutes ses factures (accord signé en janvier).</li><li>En Belgique, la farine, la levure, le sucre et le sel sont soumis à une <b>TVA de 6 %</b>.</li></ul></div>${hintBox('m1')}
+ <div class="grid2"><div class="doc"><h3>BON DE LIVRAISON n° BL-8841</h3><div class="meta">Minoterie Dufour → Au Bon Grain · livré le 2 décembre</div>
+ <table class="t"><tr><th>Article</th><th class="r">Qté reçue</th></tr><tr><td>Farine T55 · sac 25 kg</td><td class="r">16</td></tr><tr><td>Farine complète · sac 25 kg</td><td class="r">6</td></tr><tr><td>Levure fraîche · 1 kg</td><td class="r">10</td></tr><tr><td>Sel fin · sac 25 kg</td><td class="r">2</td></tr></table><p style="font-family:'Special Elite',monospace;color:var(--blue);transform:rotate(-3deg);margin:14px 0 0">Reçu conforme — J. Delvaux ✍️</p></div>
+ <div class="doc"><h3>FACTURE n° F-2026-1203</h3><div class="meta">Minoterie Dufour · Rue du Moulin 4 · TVA BE 0000.000.000 (fictif)<br>Client : Au Bon Grain · date : 3 décembre · à payer pour le 2 janvier</div>
+ <table class="t"><tr><th>Article</th><th class="r">Qté</th><th class="r">PU HTVA</th><th class="r">Total</th></tr>
+ <tr><td>Farine T55 · sac 25 kg</td><td class="r">${zc('m1','q1','20')}</td><td class="r">14,00</td><td class="r">280,00</td></tr>
+ <tr><td>Farine complète · sac 25 kg</td><td class="r">${zc('m1','q2','6')}</td><td class="r">17,50</td><td class="r">${zc('m1','t2','105,00')}</td></tr>
+ <tr><td>Levure fraîche · 1 kg</td><td class="r">${zc('m1','q3','10')}</td><td class="r">4,20</td><td class="r">${zc('m1','t3','48,00')}</td></tr>
+ <tr><td>Sel fin · sac 25 kg</td><td class="r">${zc('m1','q4','2')}</td><td class="r">14,50</td><td class="r">${zc('m1','t4','29,00')}</td></tr>
+ <tr class="tot"><td colspan="3">Sous-total HTVA</td><td class="r">462,00</td></tr>
+ <tr><td colspan="3">Remise : ${zc('m1','rem','0 %')}</td><td class="r">0,00</td></tr>
+ <tr><td colspan="3">Frais de livraison : ${zc('m1','liv','offerts')}</td><td class="r">0,00</td></tr>
+ <tr><td colspan="3">TVA ${zc('m1','tva','21 %')}</td><td class="r">97,02</td></tr>
+ <tr class="tot"><td colspan="3">TOTAL TVAC À PAYER</td><td class="r">559,02</td></tr></table></div></div>
+ <div class="card"><h3>Partie A · Entoure les erreurs sur la facture</h3><p style="margin-top:0">Clique sur les éléments faux de la facture. Il y a <b>4 erreurs</b>. Un clic sur un élément correct coûte 1 XP.</p>${zcount('m1')}</div>
+ <div class="card"><h3>Partie B · La facture corrigée</h3>${numq('m1n',[{q:'1. Quel est le bon <b>total HTVA après la remise</b> de 5 % ?',u:'€'},{q:'2. Quel est le bon <b>total TVAC</b> (TVA à 6 %) ?',u:'€'},{q:'3. Combien M. Delvaux allait-il payer <b>en trop</b> ?',u:'€'}])}</div>`+back('m1');}
+
+/* ---------- piste 2 ---------- */
+const PRODUCTS=[['Pain blanc','2,80','1,30'],['Pain complet','3,20','1,60'],['Croissant','0,80','?'],['Pain au chocolat','1,00','0,62'],['Éclair au chocolat','2,40','1,10'],['Tarte aux pommes (6 pers.)','14,00','6,20']];
+function vM2(){return head('m2')+`<p>Le croissant est le produit le plus vendu d’Au Bon Grain : <b>120 par jour</b>, 26 jours par mois. M. Delvaux n’a pas changé son prix depuis 3 ans. Pendant ce temps, le prix du beurre a <b>doublé</b>…</p>${hintBox('m2')}
+ <div class="grid2"><div class="doc"><h3>FICHE DE COÛT · 1 croissant</h3><div class="meta">Prix d’achat de décembre</div><table class="t"><tr><th>Poste</th><th class="r">Coût</th></tr><tr><td>Pâte (farine, sucre, levure, lait)</td><td class="r">0,12 €</td></tr><tr><td>Beurre : 25 g à 12 €/kg</td><td class="r">0,30 €</td></tr><tr><td>Œuf pour la dorure</td><td class="r">0,05 €</td></tr><tr><td>Sachet</td><td class="r">0,03 €</td></tr><tr><td>Main-d’œuvre et énergie (four)</td><td class="r">0,35 €</td></tr><tr class="tot"><td>COÛT DE REVIENT</td><td class="r">?</td></tr></table></div>
+ <div class="doc"><h3>LES PRODUITS STARS</h3><div class="meta">Prix de vente HTVA et coût de revient par pièce</div><table class="t"><tr><th>Produit</th><th class="r">Prix HTVA</th><th class="r">Coût de revient</th></tr>${PRODUCTS.map(p=>`<tr><td>${p[0]}</td><td class="r">${p[1]} €</td><td class="r">${p[2]} €</td></tr>`).join('')}</table></div></div>
+ <div class="card"><h3>Partie A · L’enquête sur le croissant</h3>${numq('m2n',[{q:'1. Quel est le <b>coût de revient</b> d’un croissant ?',u:'€'},{q:'2. Quelle est la <b>marge</b> sur un croissant (prix HTVA − coût de revient) ? Attention au signe !',u:'€'},{q:'3. Combien la boulangerie <b>perd-elle par mois</b> à cause des croissants ? (120 par jour, 26 jours) Écris le montant sans le signe −.',u:'€'}])}</div>
+ <div class="card"><h3>Partie B · Ta recommandation</h3>${qcm('m2q',[{q:'Que conseilles-tu à M. Delvaux ?',o:['Arrêter de vendre des croissants.','Passer le croissant à 1,10 € TVAC et revoir ses prix chaque fois qu’une matière première augmente.','Remplacer le beurre par de la margarine sans prévenir les clients.']}])}</div>`+back('m2');}
+
+/* ---------- piste 3 ---------- */
+const STOCK=[['Farine T55','12 sacs','14,00 € le sac'],['Beurre','40 kg','12,00 € le kg'],['Sucre','3 sacs','22,00 € le sac'],['Chocolat noir','15 kg','9,00 € le kg'],['Levure fraîche','8 kg','4,20 € le kg'],['Œufs','360 pièces','0,25 € la pièce']];
+function vM3(){return head('m3')+`<p>Direction la réserve, puis l’arrière-boutique. Là, tu découvres de grands sacs poubelle remplis de pain…</p>${hintBox('m3')}
+ <div class="grid2"><div class="doc"><h3>FICHE D’INVENTAIRE</h3><div class="meta">Réserve · 15 décembre</div><table class="t"><tr><th>Produit</th><th class="r">Quantité</th><th class="r">Prix unitaire</th></tr>${STOCK.map(s=>`<tr><td>${s[0]}</td><td class="r">${s[1]}</td><td class="r">${s[2]}</td></tr>`).join('')}<tr class="tot"><td colspan="2">VALEUR TOTALE DU STOCK</td><td class="r">?</td></tr></table></div>
+ <div class="doc"><h3>CARNET DE PRODUCTION</h3><div class="meta">Moyenne par jour · pain blanc</div><table class="t"><tr><td>Pains produits chaque matin</td><td class="r">300</td></tr><tr><td>Pains vendus</td><td class="r">270</td></tr><tr><td>Coût de revient d’un pain</td><td class="r">1,30 €</td></tr><tr><td>Jours d’ouverture par mois</td><td class="r">26</td></tr></table><p style="margin:10px 0 0;color:var(--mute)">« Je préfère en faire trop, je ne veux jamais dire à un client qu’il n’y a plus de pain ! » — M. Delvaux</p></div></div>
+ <div class="card"><h3>Partie A · La réserve</h3>${numq('m3n',N_M3.slice(0,1),0)}${qcm('m3q',Q_M3.slice(0,1),0)}</div>
+ <div class="card"><h3>Partie B · La poubelle</h3>${numq('m3n',N_M3.slice(1),1)}${qcm('m3q',Q_M3.slice(1),1)}</div>`+back('m3');}
+const N_M3=[{q:'1. Quelle est la <b>valeur totale du stock</b> ?',u:'€'},{q:'3. Combien de pains sont <b>jetés</b> chaque jour ?',u:'pains'},{q:'4. Quel est le <b>taux d’invendus</b> ?',u:'%'},{q:'5. Combien ces invendus coûtent-ils <b>par mois</b> ?',u:'€'}];
+const Q_M3=[{q:'2. Il reste 4 sacs de farine livrés en octobre et 8 sacs livrés en décembre. Lesquels utiliser en premier ?',o:['Les sacs de décembre, ils sont plus frais.','Les sacs d’octobre : premier entré, premier sorti.','Peu importe, la farine ne s’abîme jamais.']},{q:'6. Quelle solution proposes-tu ?',o:['Produire selon les ventes habituelles de chaque jour de la semaine, et transformer ou donner les invendus (chapelure, pain perdu, application anti-gaspi).','Produire encore plus, pour ne jamais manquer de pain.','Baisser la qualité du pain pour qu’il coûte moins cher à jeter.']}];
+
+/* ---------- piste 4 ---------- */
+const INVOICES=[['F-101','Restaurant Le Relais','420,00','5 sept.','5 oct.','—'],['F-102','École Saint-Jean','310,00','15 oct.','14 nov.','payée le 10 nov.'],['F-103','Restaurant Le Relais','380,00','10 oct.','9 nov.','—'],['F-104','Maison de repos Les Tilleuls','560,00','1 nov.','1 déc.','payée le 28 nov.'],['F-105','Restaurant Le Relais','450,00','12 nov.','12 déc.','—'],['F-106','École Saint-Jean','290,00','20 nov.','20 déc.','—']];
+const STEPS=['Envoyer une mise en demeure par lettre recommandée.','Téléphoner ou envoyer un mail de rappel aimable.','Confier le dossier à un huissier ou à un service de recouvrement.','Envoyer une 2e lettre de rappel avec une date limite précise.'];
+function vM4(){const o=S.ord.m4||{};return head('m4')+`<p>Au Bon Grain livre aussi du pain à des professionnels, qui paient par facture à 30 jours. Tu ouvres le classeur des factures clients. <b>Aujourd’hui, nous sommes le 15 décembre.</b></p>${hintBox('m4')}
+ <div class="doc"><h3>FACTURES CLIENTS · 2e semestre</h3><table class="t"><tr><th>N°</th><th>Client</th><th class="r">Montant</th><th>Émise le</th><th>Échéance</th><th>Paiement</th></tr>${INVOICES.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td><td class="r">${f[2]} €</td><td>${f[3]}</td><td>${f[4]}</td><td>${f[5]}</td></tr>`).join('')}</table></div>
+ <div class="card"><h3>Partie A · Le statut de chaque facture</h3>${classify('m4s',INVOICES.map(f=>`<b>${f[0]}</b> · ${f[1]} · ${f[2]} €`),{P:'✅ Payée',R:'🔴 En retard',A:'⏳ Pas encore échue'})}</div>
+ <div class="card"><h3>Partie B · L’argent bloqué</h3>${numq('m4n',[{q:'Quel est le <b>montant total des factures en retard</b> ?',u:'€'}])}</div>
+ <div class="card"><h3>Partie C · Le plan de relance</h3><p style="margin-top:0">Remets les étapes dans le bon ordre (1 = la première).</p>${STEPS.map((s,i)=>`<div class="order"><select ${S.parts.m4o?'disabled':''} onchange="S.ord.m4=S.ord.m4||{};S.ord.m4[${i}]=this.value;save()"><option value="">?</option>${[1,2,3,4].map(n=>`<option ${o[i]==n?'selected':''}>${n}</option>`).join('')}</select><span>${s}</span></div>`).join('')}
+ ${S.parts.m4o?`<div class="debrief">${dec(DATA.m4od,STEPS.map((x,i)=>o[i]).join(''))}</div>`:`<div class="verify"><button class="btn" onclick="ocheck()">🔍 Vérifier l’ordre</button></div>`}</div>
+ <div class="card"><h3>Partie D · Pour l’avenir</h3>${qcm('m4q',[{q:'Comment éviter que ça se reproduise ?',o:['Continuer à livrer Le Relais comme si de rien n’était.','Pour un client qui paie en retard : paiement à la livraison, ou un montant maximum de factures impayées.','Ne plus jamais travailler avec des professionnels.']}])}</div>`+back('m4');}
+function ocheck(){const o=S.ord.m4||{};for(let i=0;i<4;i++)if(!o[i]){toast('Choisis un numéro pour chaque étape.');return;}
+ let err=0;for(let i=0;i<4;i++)if(H('m4o|'+i+'|'+o[i])!==DATA.m4o[i])err++;
+ if(err){addXP(-1);toast('L’ordre n’est pas encore bon… (−1 XP)','bad');}else{S.parts.m4o=true;save();toast('Plan de relance validé !','good');maybe();render();}}
+
+/* ---------- piste 5 ---------- */
+const BANK=[['01/12','Loyer du magasin','','1 200,00',''],['02/12','Encaissements terminal de paiement','+ 2 840,00','',''],['03/12','AXIA Assurances · incendie et RC','','89,00',''],['04/12','ProtecPlus · assurance incendie','','92,00','b1'],['05/12','Électricité et gaz · fournisseur énergie','','380,00',''],['06/12','Location terminal de paiement n°1','','35,00',''],['06/12','Location terminal de paiement n°2','','35,00','b2'],['08/12','Encaissements terminal de paiement','+ 3 120,00','',''],['09/12','StreamPro · abonnement films et séries','','24,99','b3'],['10/12','Remboursement prêt du four','','450,00',''],['12/12','Annuaire Pro Gold · annonce premium','','79,00','b4'],['14/12','Cotisations sociales d’indépendant','','850,00',''],['15/12','Téléphone et internet','','45,00',''],['15/12','Intérêts débiteurs (agios)','','48,00','']];
+function vM5(){return head('m5')+`<p>Dernière piste : le relevé bancaire du compte <b>professionnel</b> de la boulangerie. M. Delvaux t’a laissé un post-it.</p>
+ <div class="know" style="font-family:'Special Elite',monospace;transform:rotate(-1deg)">📝 « Depuis septembre, je suis assuré chez AXIA, c’est moins cher. J’ai UN terminal de paiement au magasin. L’année passée, j’avais payé une pub dans un annuaire en ligne, mais ça ne m’a rapporté aucun client et je n’en veux plus. — J. D. »</div>${hintBox('m5')}
+ <div class="doc"><h3>RELEVÉ DE COMPTE · décembre</h3><div class="meta">Au Bon Grain SRL · compte professionnel · clique sur une ligne pour la signaler</div><table class="t"><tr><th>Date</th><th>Libellé</th><th class="r">Crédit</th><th class="r">Débit</th></tr>${BANK.map((b,i)=>{const id='b'+i,f=(S.found.m5||[]).includes(id),w=(S.miss.m5||[]).includes(id),no=b[2]||b[1].startsWith('Intérêts'),cl=no?'':'rc '+(f?'found':w?'safe':'');return `<tr class="${cl}" ${no?'':`onclick="zclick('m5','${id}')"`}><td>${b[0]}</td><td>${b[1]}</td><td class="r" style="color:var(--green)">${b[2]}</td><td class="r">${b[3]}</td></tr>`;}).join('')}</table></div>
+ <div class="card"><h3>Partie A · Repère les 4 dépenses inutiles</h3><p style="margin-top:0">Clique dans le relevé sur les 4 lignes qui ne devraient plus être là. Un mauvais clic coûte 1 XP.</p>${zcount('m5')}</div>
+ <div class="card"><h3>Partie B · Les économies</h3>${numq('m5n',[{q:'1. Combien M. Delvaux économise-t-il <b>par mois</b> en supprimant ces 4 dépenses ?',u:'€'},{q:'2. Et <b>par an</b> ?',u:'€'}])}</div>
+ <div class="card"><h3>Partie C · Les agios</h3>${qcm('m5q',[{q:'Le compte est souvent dans le rouge, et la banque prend 48 € d’agios. Que conseilles-tu ?',o:['Demander à la banque d’augmenter le découvert autorisé.','Faire un plan de trésorerie pour prévoir les mois difficiles, et garder une petite réserve d’argent.','Payer volontairement les fournisseurs en retard.']}])}</div>`+back('m5');}
+
+/* ---------- piste 6 ---------- */
+const CRIT=['Une page de garde : titre, « Gestion Express », ton nom, la date','Les titres avec les styles Word (Titre 1, Titre 2)','Une table des matières automatique','Une courte introduction : qui est le client et quel est son problème','Un tableau récapitulatif des 5 fuites avec leur montant','Au moins 3 recommandations claires pour M. Delvaux','Une conclusion encourageante','Numéros de page, et zéro faute (fais relire un·e voisin·e !)'];
+function vM6(){let h=head('m6')+`<p>Ton enquête est terminée. M. Delvaux attend ton <b>rapport écrit</b> pour comprendre où part son argent et quoi faire. C’est aussi ce document qu’il montrera à sa banque.</p>
+ <div class="know"><b>🛠️ Outil</b> : Word. Longueur : 2 à 3 pages. Reprends les pièces à conviction de ton tableau d’enquête.</div>${hintBox('m6')}
+ <div class="card crit"><h3>✅ Ta checklist</h3>${CRIT.map((c,i)=>`<label><input type="checkbox" ${S.m6c[i]?'checked':''} onchange="S.m6c[${i}]=this.checked;save()"> ${c}</label>`).join('')}<p style="margin-bottom:0"><b>🌟 Bonus d’expert</b> : ajoute un graphique Excel (histogramme) qui compare le montant des fuites, et colle-le dans ton rapport.</p></div>`;
+ if(S.done.m6)h+=`<div class="debrief">🎉 Rapport validé par ton professeur ! M. Delvaux peut sauver sa boulangerie grâce à toi.</div><div class="verify"><button class="btn" onclick="go('cert')">🎓 Voir mon certificat</button></div>`;
+ else h+=`<div class="gate">🙋 Rapport terminé ? Montre-le à ton professeur. Il entrera le code de validation.<input type="text" id="g6" placeholder="Code du professeur" autocomplete="off"><button class="btn red" onclick="m6check()">Valider le rapport</button></div>`;return h;}
+function m6check(){const v=($('#g6').value||'').trim().toUpperCase();if(H('prof|6|'+v)===DATA.prof[6]){complete('m6',40);render();}else toast('Code incorrect.','bad');}
+
+/* ---------- certificat ---------- */
+function vCert(){const d=new Date().toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'});
+ return `<div class="cert" style="margin-top:24px"><span class="stamp">AFFAIRE CLASSÉE</span><h2 style="margin-top:16px">Certificat d’enquêteur·rice en gestion</h2><p>Gestion Express certifie que</p><div class="name">${esc(S.name)}</div><p>a mené l’enquête sur la boulangerie <b>Au Bon Grain</b></p><div class="rank">${rank(S.xp)}</div>
+ <p class="xp" style="font-size:1.4em;color:var(--gold)">⭐ ${S.xp} / ${MAXXP} XP</p><p>${Object.keys(S.done).length}/6 pistes résolues</p><div class="progress" style="max-width:420px;margin:10px auto"><div style="width:${Math.round(100*S.xp/MAXXP)}%"></div></div><p style="color:var(--mute)">${d}</p></div>
+ <div class="card"><h3>🪞 Mon auto-évaluation</h3>${['Je sais contrôler une facture (quantités, calculs, remise, TVA).','Je sais calculer un coût de revient et une marge.','Je sais calculer la valeur d’un stock et un taux d’invendus.','Je sais suivre les paiements clients et organiser une relance.'].map((t,i)=>`<div class="q"><p class="qt" style="margin-bottom:4px">${t}</p>${['😕 Pas encore','🙂 Plutôt oui','😎 Sans problème'].map((o,j)=>`<label class="opt" style="display:inline-block"><input type="radio" name="ae${i}" ${S.parts['ae'+i]===j?'checked':''} onchange="S.parts['ae${i}']=${j};save()"> ${o}</label>`).join('')}</div>`).join('')}</div>
+ <div class="verify"><button class="btn" onclick="go('hub')">Retour au dossier</button><span style="color:var(--mute)">Montre cet écran à ton professeur.</span></div>`;}
+render();
+</script>
+</body>
+</html>
